@@ -50,10 +50,11 @@ class Salt:
 
     @cached_property
     def consumption_scaling(self) -> float:
-        # "CostsMulti" in source: each merit level lowers consumption of one more salt
+        # "CostsMulti" in source: how much of the previous salt this one consumes.
+        # Each merit level lowers it for one more salt, starting from Orange
         # Depends on: merits[2][6]
         merit_level = session_data.account.merits[2][6].level
-        return 1.3 if self.index == 0 or merit_level >= self.index else 1.5
+        return 1.3 if merit_level >= self.index else 1.5
 
     @cached_property
     def output_per_cycle(self) -> int:
@@ -83,7 +84,7 @@ class Salt:
         if next_salt is None or not next_salt.unlocked or next_salt.rank == 0:
             return 0
         return (
-            floor(safer_math_pow(next_salt.rank, self.consumption_scaling))
+            floor(safer_math_pow(next_salt.rank, next_salt.consumption_scaling))
             * next_salt.previous_salt_consumption
             * next_salt.cycles_per_synthesis_cycle
         )
