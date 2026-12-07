@@ -278,6 +278,7 @@ greenstack_item_difficulty_groups = {
             "Critter6A", "Critter7A", "Critter8A", "Critter9A", "Critter10A",
             "Critter11A",
             "Spelunking3",
+            "Refinery7", "Refinery8",  # Crosslink Salt, Propagated Salt
             # World 7 part 2
             'Spelunking4', 'Spelunking5', 'Spelunking6',
             'Line13',
@@ -327,6 +328,7 @@ greenstack_item_difficulty_groups = {
         ],
         "Colosseum": [
             "StoneA4", "StoneW4",  # Armor/Weapon Upgrade Stone IV
+            "StoneA5", "StoneW5",  # Armor/Weapon Upgrade Stone V
         ],
     }
 }
@@ -419,6 +421,7 @@ expected_stackables = {
         'PeanutG',  #Gold Peanut Crafted
         'FoodTrapping1', 'FoodWorship1',  # Critter Numnums and Soulble Gum Crafted
         'Refinery1', 'Refinery2', 'Refinery3', 'Refinery4', 'Refinery5', 'Refinery6',
+        'Refinery7', 'Refinery8',
         'Ladle',
         'Spelunking0', 'Spelunking1', 'Spelunking2', 'Spelunking3',
         # World 7 part 2
@@ -470,8 +473,8 @@ expected_stackables = {
         'EmpPart',  # Emperor Ribbon, W6 boss material
     ],
     "Colosseum": [
-        # Armor/Weapon Upgrade Stone III/IV, only from chests
-        "StoneA3", "StoneW3", "StoneA4", "StoneW4",
+        # Armor/Weapon Upgrade Stone III/IV/V, only from chests
+        "StoneA3", "StoneW3", "StoneA4", "StoneW4", "StoneA5", "StoneW5",
     ],
     'Cheater': [
         'CraftMat2',  # Crimson String
