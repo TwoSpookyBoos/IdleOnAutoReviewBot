@@ -794,6 +794,9 @@ monster_data = {
     "cathie": {
         "Name": "Catherine"
     },
+    "OM1": {
+        "Name": "Ore Muncher"
+    },
     "fm_frog": {
         "Name": "Abacus Frog"
     },
@@ -874,6 +877,48 @@ monster_data = {
     },
     "Prehistrium": {
         "Name": "Prehistrium"
+    },
+    "Ore1": {
+        "Name": "Sparkie"
+    },
+    "Ore2": {
+        "Name": "Flintil"
+    },
+    "Ore3": {
+        "Name": "Lunarite"
+    },
+    "Ore4": {
+        "Name": "Celestium"
+    },
+    "Ore5": {
+        "Name": "Faberge"
+    },
+    "Ore6": {
+        "Name": "Vampirium"
+    },
+    "Ore7": {
+        "Name": "Glausse"
+    },
+    "Ore8": {
+        "Name": "Evermere"
+    },
+    "Ore9": {
+        "Name": "Molt"
+    },
+    "Ore10": {
+        "Name": "Bauble"
+    },
+    "Ore11": {
+        "Name": "Gemerald"
+    },
+    "Ore12": {
+        "Name": "Topazium"
+    },
+    "Ore13": {
+        "Name": "Quartz"
+    },
+    "Ore14": {
+        "Name": "Behemoure"
     },
     "Marble": {
         "Name": "Marble"
@@ -1250,5 +1295,5 @@ monster_data = {
     "Justice_Monument": {
         "Name": "Justice"
     },
-    "_hash": "a7b3de42ec295bea0531645172f23e42c6dfa9140c45e4212ed131f9ddc9c16f"
+    "_hash": "4cbeb78cd92df8ef12713e7b971fd1bf7ed2cee4e7667aae20c9fad0595e40ba"
 }
