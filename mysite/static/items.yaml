@@ -318,6 +318,7 @@ EquipmentHats147: Warlock Hat
 EquipmentHats148: Bronze Tournament Conehead
 EquipmentHats149: Silver Tournament Conehead
 EquipmentHats150: Gold Tournament Conehead
+EquipmentHats152: Diggy Diggy Hat
 EquipmentHatsBeg1: Ice Cream Sundae
 TestObj13: Viking Cap
 TestObj14: Trojan Helmet
@@ -614,6 +615,7 @@ EquipmentCape20: Beeg Egg
 EquipmentCape21: Crystal Crescent
 EquipmentCape22: Bladed Rucksack
 EquipmentCape23: Lovely Balloon
+EquipmentCape24: Haven Pickaxe
 EquipmentGown0: Pyromancer Robes
 EquipmentGown1: Cobalt Robe
 EquipmentGown2: Abyssal Robe
@@ -1676,6 +1678,7 @@ EquipmentNametag37: Grand Egg Nametag
 EquipmentNametag41: All That Glitters Nametag
 EquipmentNametag42: Singed Nametag
 EquipmentNametag44: Spooky Scary Nametag
+EquipmentNametag45: Evermine Nametag
 EquipmentNametagReplica0: Replica Nametag
 EquipmentNametagReplica1: Riftwalker Nametag
 EquipmentNametagReplica2: Lava's Awesome Nametag
@@ -1721,6 +1724,7 @@ EquipmentNametagReplica41: All That Glitters Nametag
 EquipmentNametagReplica42: Singed Nametag
 EquipmentNametagReplica43: Tome Immortal Nametag
 EquipmentNametagReplica44: Spooky Scary Nametag
+EquipmentNametagReplica45: Evermine Nametag
 EquipmentKeychain0: Simple Key Chain
 EquipmentKeychain1: Leafy Chain
 EquipmentKeychain2: Red Sneaker Chain
