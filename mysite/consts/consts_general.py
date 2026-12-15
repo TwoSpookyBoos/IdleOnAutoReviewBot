@@ -1445,6 +1445,13 @@ equipment_by_bonus_dict = {
 
         ## Equipment
         # Helmets
+        "Prehistoric Battlehair": {
+            "Type": "Helmet",
+            "Limited": False,
+            "Misc1": {"Bonus": "DropRate", "Value": 70},
+            "Misc2": {"Bonus": "ClassExpMulti", "Value": 50},
+            "Image": "prehistoric-battlehair",
+        },
         'Emperor Kabuto': {'Type': 'Helmet', 'Limited': False, 'Misc1': {'Bonus': 'DropRate', 'Value': 25}, 'Misc2': {'Bonus': 'MultikillPerTier', 'Value': 30}, 'Image': 'emperor-kabuto'},
         'Crown of the Gods': {'Type': 'Helmet', 'Limited': False, 'Misc1': {'Bonus': 'DropRate', 'Value': 15}, 'Misc2': {'Bonus': 'MultikillPerTier', 'Value': 22}, 'Image': 'crown-of-the-gods'},
         'Skulled Helmet of the Divine': {'Type': 'Helmet', 'Limited': False, 'Misc1': {'Bonus': 'Damage', 'Value': 30}, 'Misc2': {'Bonus': 'DropRate', 'Value': 10}, 'Image': 'skulled-helmet-of-the-divine'},
