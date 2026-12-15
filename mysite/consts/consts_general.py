@@ -283,6 +283,10 @@ greenstack_item_difficulty_groups = {
             'Spelunking4', 'Spelunking5', 'Spelunking6',
             'Line13',
             "Gfoodcoupon",  # Gold Food Coupon
+            # Sparkie..Evermere Ore and Bar
+            "Ore1", "Ore2", "Ore3", "Ore4", "Ore5", "Ore6", "Ore7", "Ore8",
+            "Ore1Bar", "Ore2Bar", "Ore3Bar", "Ore4Bar",
+            "Ore5Bar", "Ore6Bar", "Ore7Bar", "Ore8Bar",
         ],
         'Rare Drops': [
             'StoneA2',  #W1 Armor Upgrade Stone II
@@ -325,6 +329,11 @@ greenstack_item_difficulty_groups = {
         ],
         "Boss Drop": [
             "EmpPart",  # Emperor Ribbon - capped by daily Emperor showdown attempts
+        ],
+        "Other Skilling Resources": [
+            # Molt..Behemoure Ore and Bar
+            "Ore9", "Ore10", "Ore11", "Ore12", "Ore13", "Ore14",
+            "Ore9Bar", "Ore10Bar", "Ore11Bar", "Ore12Bar", "Ore13Bar", "Ore14Bar",
         ],
         "Colosseum": [
             "StoneA4", "StoneW4",  # Armor/Weapon Upgrade Stone IV
@@ -395,6 +404,8 @@ expected_stackables = {
 
         'Copper', 'Iron', 'Gold', 'Plat', 'Dementia', 'Void', 'Lustre',  # Ores1
         'Starfire', 'Marble', 'Dreadlo', 'Godshard', 'Prehistrium',  # Ores2
+        "Ore1", "Ore2", "Ore3", "Ore4", "Ore5", "Ore6", "Ore7",
+        "Ore8", "Ore9", "Ore10", "Ore11", "Ore12", "Ore13", "Ore14",
 
         'Fish1', 'Fish2', 'Fish3', 'Fish4',  # Small Fish
         'Fish5', 'Fish6', 'Fish7', 'Fish8',  # Medium Fish
@@ -415,6 +426,9 @@ expected_stackables = {
         'Soul1', 'Soul2', 'Soul3', 'Soul4', 'Soul5', 'Soul6', 'Soul7', 'Soul8',  #WorshipSouls
         'CopperBar', 'IronBar', 'GoldBar', 'PlatBar', 'DementiaBar', 'VoidBar', 'LustreBar',  #SmeltedBars1
         'StarfireBar', 'DreadloBar', 'MarbleBar', 'GodshardBar', 'PrehistriumBar',  #SmeltedBars2
+        "Ore1Bar", "Ore2Bar", "Ore3Bar", "Ore4Bar", "Ore5Bar", "Ore6Bar", "Ore7Bar",
+        "Ore8Bar", "Ore9Bar", "Ore10Bar", "Ore11Bar",
+        "Ore12Bar", "Ore13Bar", "Ore14Bar",
         'Bullet', 'BulletB', 'FoodMining1', 'FoodFish1', 'FoodCatch1', 'Peanut',  #Crafted1
         'Quest68', 'Bullet3', 'FoodChoppin1', 'EquipmentSmithingTabs2', 'EquipmentSmithingTabs3',  #Crafted2
         'Quest13',
