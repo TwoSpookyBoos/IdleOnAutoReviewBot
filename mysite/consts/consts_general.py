@@ -1188,7 +1188,7 @@ gem_shop_optlacc_dict = {
 
 
 # Names of the bundles aren't stored, but descriptions can be found in Source Code: GemPopupBundleMessages = function ()
-# Last updated in v2.561
+# Last updated in v2.562
 gem_shop_bundles_dict = {
     'bun_a': 'Lava Supporter Pack',
     'bun_b': 'New Year Pack',
@@ -1253,6 +1253,8 @@ gem_shop_bundles_dict = {
     'ban_m': 'Pack of Magnificence',
     'ban_n': 'Halloween Pack',
     'ban_o': "Cathie's Big Day Pack",
+    "ban_p": "Dig Dug Pack",
+    "ban_q": "Ore Muncher Pack",
 }
 
 #Guild
