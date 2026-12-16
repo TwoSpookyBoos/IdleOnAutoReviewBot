@@ -47,5 +47,5 @@ class HatRack:
             label=f"Hat Rack - {name}: +{round_and_trim(value)}%"
             f"<br>{self.count} hats, "
             f"{round_and_trim(self.multi)}x multi",
-            picture_class=self.hats[-1].name if self.hats else "hatrack-stand",
+            picture_class="hatrack-stand",
         )
