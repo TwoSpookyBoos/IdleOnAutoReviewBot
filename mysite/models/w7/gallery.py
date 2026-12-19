@@ -3,7 +3,11 @@ from dataclasses import dataclass
 
 from consts.consts_general import equipment_by_bonus_dict
 from consts.consts_item_data import ITEM_DATA
-from consts.idleon.w7.gallery import podium_multi_by_level, nametag_multi_by_level
+from consts.idleon.w7.gallery import (
+    podium_multi_by_level,
+    nametag_multi_by_level,
+    nametag_opus_max_level_multi,
+)
 from consts.w7.gallery import (
     nametag_max_level,
     bonus_image,
@@ -140,6 +144,12 @@ class GalleryNametag:
     def _get_level_multi(self):
         if self.level == 0:
             return 1
+        # Depends on: event_points_shop["Nametag Opus"]
+        if (
+            self.level >= nametag_max_level
+            and session_data.account.event_points_shop["Nametag Opus"].owned
+        ):
+            return nametag_opus_max_level_multi
         return nametag_multi_by_level[min(nametag_max_level, self.level) - 1]
 
 
