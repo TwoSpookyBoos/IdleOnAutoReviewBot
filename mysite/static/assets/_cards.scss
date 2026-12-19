@@ -235,6 +235,23 @@ $shimmerfin-deep: (
     dreadnaught-captain-card: img('data/2CardsJ24.png'),
     crystal-cuttlefish-card: img('data/2CardsJ99.png'),
 );
+$extreme-resources: (
+    extreme-resources: img('cards/CardSet11.png'),
+    sparkie-ore-card: img('cards/2CardsK1.png'),
+    flintil-ore-card: img('cards/2CardsK2.png'),
+    lunarite-ore-card: img('cards/2CardsK3.png'),
+    celestium-ore-card: img('cards/2CardsK4.png'),
+    faberge-ore-card: img('cards/2CardsK5.png'),
+    vampirium-ore-card: img('cards/2CardsK6.png'),
+    glausse-ore-card: img('cards/2CardsK7.png'),
+    evermere-ore-card: img('cards/2CardsK8.png'),
+    molt-ore-card: img('cards/2CardsK9.png'),
+    bauble-ore-card: img('cards/2CardsK10.png'),
+    gemerald-ore-card: img('cards/2CardsK11.png'),
+    topazium-ore-card: img('cards/2CardsK12.png'),
+    quartz-ore-card: img('cards/2CardsK13.png'),
+    behemoure-ore-card: img('cards/2CardsK14.png'),
+);
 $dungeons: (
 	dungeons: img("data/CardSet7.png"),
 	poisonic-frog-card: img('data/2CardsX0.png'),
@@ -321,6 +338,7 @@ $events: (
   potluck-card: img('data/2CardsY23.png'),
   idleon-5th-anniversary-card: img('data/2CardsY24.png'),
   halloween-grave-card: img('data/2CardsY25.png'),
+  giftmas-snowman-friend-card: img('cards/2CardsY26.png'),
 );
 
 $all-cards: map-merge($blunder-hills, $easy-resources);
@@ -333,6 +351,7 @@ $all-cards: map-merge($all-cards, $hyperion-nebula);
 $all-cards: map-merge($all-cards, $smolderin-plateau);
 $all-cards: map-merge($all-cards, $spirited-valley);
 $all-cards: map-merge($all-cards, $shimmerfin-deep);
+$all-cards: map-merge($all-cards, $extreme-resources);
 $all-cards: map-merge($all-cards, $dungeons);
 $all-cards: map-merge($all-cards, $bosses-n-nightmares);
 $all-cards: map-merge($all-cards, $events);
