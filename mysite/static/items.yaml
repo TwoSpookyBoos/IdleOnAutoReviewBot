@@ -10,6 +10,20 @@ Dreadlo: Dreadlo Ore
 Marble: Marble Ore
 Godshard: Godshard Ore
 Prehistrium: Prehistrium Ore
+Ore1: Sparkie Ore
+Ore2: Flintil Ore
+Ore3: Lunarite Ore
+Ore4: Celestium Ore
+Ore5: Faberge Ore
+Ore6: Vampirium Ore
+Ore7: Glausse Ore
+Ore8: Evermere Ore
+Ore9: Molt Ore
+Ore10: Bauble Ore
+Ore11: Gemerald Ore
+Ore12: Topazium Ore
+Ore13: Quartz Ore
+Ore14: Behemoure Ore
 Motherlode: Motherlode Ore
 CopperBar: Copper Bar
 IronBar: Iron Bar
@@ -23,6 +37,20 @@ DreadloBar: Dreadlo Bar
 GodshardBar: Godshard Bar
 PrehistriumBar: Prehistrium Bar
 MarbleBar: Marble Bar
+Ore1Bar: Sparkie Bar
+Ore2Bar: Flintil Bar
+Ore3Bar: Lunarite Bar
+Ore4Bar: Celestium Bar
+Ore5Bar: Faberge Bar
+Ore6Bar: Vampirium Bar
+Ore7Bar: Glausse Bar
+Ore8Bar: Evermere Bar
+Ore9Bar: Molt Bar
+Ore10Bar: Bauble Bar
+Ore11Bar: Gemerald Bar
+Ore12Bar: Topazium Bar
+Ore13Bar: Quartz Bar
+Ore14Bar: Behemoure Bar
 OilBarrel1: Crude Oil
 OilBarrel2: Toxic Sludge
 OilBarrel3: Radioactive Waste
@@ -290,6 +318,7 @@ EquipmentHats147: Warlock Hat
 EquipmentHats148: Bronze Tournament Conehead
 EquipmentHats149: Silver Tournament Conehead
 EquipmentHats150: Gold Tournament Conehead
+EquipmentHats152: Diggy Diggy Hat
 EquipmentHatsBeg1: Ice Cream Sundae
 TestObj13: Viking Cap
 TestObj14: Trojan Helmet
@@ -586,6 +615,7 @@ EquipmentCape20: Beeg Egg
 EquipmentCape21: Crystal Crescent
 EquipmentCape22: Bladed Rucksack
 EquipmentCape23: Lovely Balloon
+EquipmentCape24: Haven Pickaxe
 EquipmentGown0: Pyromancer Robes
 EquipmentGown1: Cobalt Robe
 EquipmentGown2: Abyssal Robe
@@ -1648,6 +1678,7 @@ EquipmentNametag37: Grand Egg Nametag
 EquipmentNametag41: All That Glitters Nametag
 EquipmentNametag42: Singed Nametag
 EquipmentNametag44: Spooky Scary Nametag
+EquipmentNametag45: Evermine Nametag
 EquipmentNametagReplica0: Replica Nametag
 EquipmentNametagReplica1: Riftwalker Nametag
 EquipmentNametagReplica2: Lava's Awesome Nametag
@@ -1693,6 +1724,7 @@ EquipmentNametagReplica41: All That Glitters Nametag
 EquipmentNametagReplica42: Singed Nametag
 EquipmentNametagReplica43: Tome Immortal Nametag
 EquipmentNametagReplica44: Spooky Scary Nametag
+EquipmentNametagReplica45: Evermine Nametag
 EquipmentKeychain0: Simple Key Chain
 EquipmentKeychain1: Leafy Chain
 EquipmentKeychain2: Red Sneaker Chain

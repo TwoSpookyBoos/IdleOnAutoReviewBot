@@ -454,7 +454,6 @@ class Account:
         )
 
         # W3
-        self.refinery.calculate(self.companions['Panda'].bonus, self.merits[2][6].level)
         self.hat_rack.calculate_bonuses(
             self.companions, self.event_points_shop, self.minehead, self.sushi_station
         )

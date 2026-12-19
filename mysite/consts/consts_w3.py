@@ -11,14 +11,23 @@ arbitrary_shrine_goal = 32  # Last updated in v2.46 Nov 19
 arbitrary_shrine_note = f"Shrines have no Max level. Goal of {arbitrary_shrine_goal} is arbitrary"
 #`RefineryInfo = function` in source holds the material cost, if we ever want to care about that.
 refinery_dict = {
-    # 'salt': [json index, advice image name, cycles per Synth cycle, consumption of previous salt, next salt consumption, next salt cycles per Synth cycle]
-    'Red': [3, 'redox-salts', 4, 0, 2, 4],
-    'Orange': [4, 'explosive-salts', 4, 2, 2, 4],
-    'Blue': [5, 'spontaneity-salts', 4, 2, 1, 1],
-    'Green': [6, 'dioxide-synthesis', 1, 1, 2, 1],
-    'Purple': [7, 'purple-salt', 1, 2, 2, 1],
-    'Nullo': [8, 'nullo-salt', 1, 2, 0, 0]
+    # 'salt': [json index, advice image name, tab, consumption of previous salt]
+    # Tabs: 0 = Combustion, 1 = Synthesis, 2 = Polymerization
+    'Red': [3, 'redox-salts', 0, 0],
+    'Orange': [4, 'explosive-salts', 0, 2],
+    'Blue': [5, 'spontaneity-salts', 0, 2],
+    'Green': [6, 'dioxide-synthesis', 1, 1],
+    'Purple': [7, 'purple-salt', 1, 2],
+    'Nullo': [8, 'nullo-salt', 1, 2],
+    'Crosslink': [9, 'crosslink-salt', 2, 1],
+    'Propagated': [10, 'propagated-salt', 2, 2],
+    # Anionic Salt (Refinery9) costs FillerMaterial, so it can't be refined yet
 }
+# "CycleInitialTime" in source: Combustion cycles are 4x faster than Synthesis
+refinery_combustion_cycles_per_synthesis_cycle = 4
+# "CycleInitialTime" in source: Polymerization cycles are 100x slower than Synthesis
+# before its own speed bonuses. Last updated in v2.561.0
+refinery_polymerization_base_cycles_per_synthesis_cycle = 1 / 100
 #`if ("PowerPerCycle" == e)` in source. Last updated in v2.528.0
 refinery_max_powerpercycle = 25e4
 refinery_max_rank_panda = ceil(safer_math_pow(refinery_max_powerpercycle/2, 1 / 1.3))

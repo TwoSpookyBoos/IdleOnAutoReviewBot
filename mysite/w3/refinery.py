@@ -1,6 +1,5 @@
 
 from consts.consts_autoreview import break_keep_it_up, EmojiType
-from consts.consts_w3 import refinery_max_powerpercycle, refinery_max_rank_panda, refinery_max_rank_no_panda
 from consts.progression_tiers import true_max_tiers
 from models.general.session_data import session_data
 
@@ -18,6 +17,8 @@ def getRefineryProgressionTierAdviceGroups():
         'ExcessAndDeficits': [],
         'Tab1Ranks': [],
         'Tab2Ranks': [],
+        "PolymerizationExcessAndDeficits": [],
+        "Tab3Ranks": [],
     }
     refinery_AdviceGroupDict = {}
     optional_tiers = 0
@@ -103,66 +104,15 @@ def getRefineryProgressionTierAdviceGroups():
                 goal=sum_salts_rank2_plus
         ))
 
-    # Excess and Deficits Advice
+    # Excess and Deficits, Ranks Advice
     for salt in refinery.values():
-        output_maxed_note = (
-            f"<br>Power Per Cycle max of {int(refinery_max_powerpercycle):,} has been reached! "
-            f"Ranking up won't create any more Salts per cycle."
-            if salt.output_maxed
-            else ''
+        if salt.tab == 2 and not salt.unlocked:
+            continue
+        excess_group = (
+            "PolymerizationExcessAndDeficits" if salt.tab == 2 else "ExcessAndDeficits"
         )
-        refinery_AdviceDict['ExcessAndDeficits'].append(Advice(
-            label=f"Rank {salt.rank} {salt.name} Salt: {salt.excess_or_deficit}"
-                  f"{output_maxed_note}",
-            picture_class=salt.image,
-            goal=f"{salt.excess_amount:,}"
-        ))
-
-    # Ranks Advice
-    refinery_AdviceDict['Tab1Ranks'].append(Advice(
-        label='Red Salt',
-        picture_class=refinery['Red'].image,
-        progression=refinery['Red'].rank,
-        goal=(
-            refinery['Red'].rank if refinery['Red'].output_maxed
-            else refinery_max_rank_panda if session_data.account.companions.has('Panda')
-            else refinery_max_rank_no_panda
-        )
-    ))
-    refinery_AdviceDict['Tab1Ranks'].append(Advice(
-        label='Orange Salt',
-        picture_class=refinery['Orange'].image,
-        progression=refinery['Orange'].rank,
-        goal=refinery['Orange'].max_rank_with_excess
-    ))
-    refinery_AdviceDict['Tab1Ranks'].append(Advice(
-        label='Blue Salt',
-        picture_class=refinery['Blue'].image,
-        progression=refinery['Blue'].rank,
-        goal=refinery['Blue'].max_rank_with_excess
-    ))
-    refinery_AdviceDict['Tab2Ranks'].append(Advice(
-        label='Green Salt',
-        picture_class=refinery['Green'].image,
-        progression=refinery['Green'].rank,
-        goal=(
-            refinery['Green'].rank if refinery['Green'].output_maxed
-            else refinery_max_rank_panda if session_data.account.companions.has('Panda')
-            else refinery_max_rank_no_panda
-        )
-    ))
-    refinery_AdviceDict['Tab2Ranks'].append(Advice(
-        label='Purple Salt',
-        picture_class=refinery['Purple'].image,
-        progression=refinery['Purple'].rank,
-        goal=refinery['Purple'].max_rank_with_excess
-    ))
-    refinery_AdviceDict['Tab2Ranks'].append(Advice(
-        label='Nullo Salt',
-        picture_class=refinery['Nullo'].image,
-        progression=refinery['Nullo'].rank,
-        goal=refinery['Nullo'].max_rank_with_excess
-    ))
+        refinery_AdviceDict[excess_group].append(salt.get_excess_advice())
+        refinery_AdviceDict[f"Tab{salt.tab + 1}Ranks"].append(salt.get_advice())
 
     # Generate AdviceGroups
     refinery_AdviceGroupDict['AutoRefine'] = AdviceGroup(
@@ -199,6 +149,27 @@ def getRefineryProgressionTierAdviceGroups():
         informational=True,
         completed=all([advice.progression >= advice.goal for advice in refinery_AdviceDict['Tab2Ranks']])
     )
+    if refinery_AdviceDict["Tab3Ranks"]:
+        refinery_AdviceGroupDict["PolymerizationExcessAndDeficits"] = AdviceGroup(
+            tier="",
+            pre_string="Salt Excess/Deficit per Polymerization Cycle",
+            advices=refinery_AdviceDict["PolymerizationExcessAndDeficits"],
+            informational=True,
+            completed=all(
+                int(advice.goal.replace(",", "")) >= 0
+                for advice in refinery_AdviceDict["PolymerizationExcessAndDeficits"]
+            ),
+        )
+        refinery_AdviceGroupDict["Tab3Ranks"] = AdviceGroup(
+            tier="",
+            pre_string="Max Tab3 Ranks without causing a Salt Deficit",
+            advices=refinery_AdviceDict["Tab3Ranks"],
+            informational=True,
+            completed=all(
+                advice.progression >= advice.goal
+                for advice in refinery_AdviceDict["Tab3Ranks"]
+            ),
+        )
     overall_SectionTier = min(true_max, tier_AutoRefine, tier_W3Merits)
     return refinery_AdviceGroupDict, overall_SectionTier, max_tier, true_max
 
