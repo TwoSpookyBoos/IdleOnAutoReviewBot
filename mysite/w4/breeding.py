@@ -200,7 +200,7 @@ def getBreedabilityAdviceGroup():
         progression=sum(
             [
                 total_by_heart[f"breedability-heart-{level}"]
-                for level in range(heart_level, max_heart_level)
+                for level in range(heart_level, max_heart_level + 1)
             ]
         ),
         goal=total_pet,
