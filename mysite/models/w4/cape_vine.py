@@ -87,9 +87,11 @@ class CapeVine:
 
     @cached_property
     def golden_vines(self) -> int:
-        # "GoldCapeVinesOwned" in source. Last updated in v2.561.0
+        # "GoldCapeVinesOwned" in source. Last updated in v2.564
+        # Depends on: gemshop.bundles["ban_o"], event_points_shop["Golden Vine"]
         bundle_owned = session_data.account.gemshop.bundles["ban_o"].owned
-        return 1 + self._golden_vines_asked + 3 * bundle_owned
+        event_shop_owned = session_data.account.event_points_shop["Golden Vine"].owned
+        return 1 + self._golden_vines_asked + 3 * bundle_owned + event_shop_owned
 
     @cached_property
     def multi(self) -> float:

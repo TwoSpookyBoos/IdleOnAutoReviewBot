@@ -689,6 +689,9 @@ monster_data = {
     "fallEvent2": {
         "Name": "Halloween Grave"
     },
+    "xmasEvent5": {
+        "Name": "Giftmas Snowman Friend"
+    },
     "Blank0ramaFiller": {
         "Name": "Nightmare Amarok"
     },
@@ -1295,5 +1298,5 @@ monster_data = {
     "Justice_Monument": {
         "Name": "Justice"
     },
-    "_hash": "4cbeb78cd92df8ef12713e7b971fd1bf7ed2cee4e7667aae20c9fad0595e40ba"
+    "_hash": "801cec172f8ad05ee3824ceb4f956a03e26fdbe0acea9989ef4f26cc41ccbd43"
 }

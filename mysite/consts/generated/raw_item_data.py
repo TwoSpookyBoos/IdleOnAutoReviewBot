@@ -2562,6 +2562,29 @@ raw_item_data = {
         "Class": "ALL",
         "Speed": 0,
         "Reach": 0,
+        "Weapon Power": 32,
+        "STR": 140,
+        "AGI": 140,
+        "WIS": 140,
+        "LUK": 140,
+        "Defence": 450,
+        "Misc 1 (Text)": "%_ALL_AFK_GAIN",
+        "Misc 1 (Value)": 25,
+        "Misc 2 (Text)": "%_CLASS_EXP_MULTI",
+        "Misc 2 (Value)": 30,
+        "Upgrade Slots Left": 12,
+        "Code (Name)": "EquipmentHats123"
+    },
+    "EquipmentHats151": {
+        "Name": "Brimstone Fullhelm",
+        "Sell Price": 1,
+        "Code (Type)": "aHelmet",
+        "Type": "HELMET",
+        "Level Required (Craft)": 5,
+        "Level Required (Equip)": 1000,
+        "Class": "ALL",
+        "Speed": 0,
+        "Reach": 0,
         "Weapon Power": 50,
         "STR": 210,
         "AGI": 210,
@@ -2572,8 +2595,8 @@ raw_item_data = {
         "Misc 1 (Value)": 70,
         "Misc 2 (Text)": "%_CLASS_EXP_MULTI",
         "Misc 2 (Value)": 50,
-        "Upgrade Slots Left": 12,
-        "Code (Name)": "EquipmentHats123"
+        "Upgrade Slots Left": 13,
+        "Code (Name)": "EquipmentHats151"
     },
     "EquipmentHats84": {
         "Name": "The Crow Perch",
@@ -30097,7 +30120,7 @@ raw_item_data = {
         "Code (Name)": "DungWeaponPunchE5"
     },
     "DungWeaponPunchF1": {
-        "Name": "Eclectic Ordeal I",
+        "Name": "Knuckle Sabres I",
         "Sell Price": 1,
         "Code (Type)": "aWeapon",
         "Type": "FISTICUFF",
@@ -30120,7 +30143,7 @@ raw_item_data = {
         "Code (Name)": "DungWeaponPunchF1"
     },
     "DungWeaponPunchF2": {
-        "Name": "Eclectic Ordeal II",
+        "Name": "Knuckle Sabres II",
         "Sell Price": 1,
         "Code (Type)": "aWeapon",
         "Type": "FISTICUFF",
@@ -30143,7 +30166,7 @@ raw_item_data = {
         "Code (Name)": "DungWeaponPunchF2"
     },
     "DungWeaponPunchF3": {
-        "Name": "Eclectic Ordeal III",
+        "Name": "Knuckle Sabres III",
         "Sell Price": 1,
         "Code (Type)": "aWeapon",
         "Type": "FISTICUFF",
@@ -30166,7 +30189,7 @@ raw_item_data = {
         "Code (Name)": "DungWeaponPunchF3"
     },
     "DungWeaponPunchF4": {
-        "Name": "Eclectic Ordeal IV",
+        "Name": "Knuckle Sabres IV",
         "Sell Price": 1,
         "Code (Type)": "aWeapon",
         "Type": "FISTICUFF",
@@ -30189,7 +30212,7 @@ raw_item_data = {
         "Code (Name)": "DungWeaponPunchF4"
     },
     "DungWeaponPunchF5": {
-        "Name": "Eclectic Ordeal V",
+        "Name": "Knuckle Sabres V",
         "Sell Price": 1,
         "Code (Type)": "aWeapon",
         "Type": "FISTICUFF",
@@ -35889,6 +35912,29 @@ raw_item_data = {
         "Upgrade Slots Left": 0,
         "Code (Name)": "EquipmentNametag45"
     },
+    "EquipmentNametag46": {
+        "Name": "Wreath Nametag",
+        "Sell Price": 1,
+        "Code (Type)": "aNametag",
+        "Type": "NAMETAG",
+        "Level Required (Craft)": 55,
+        "Level Required (Equip)": 1,
+        "Class": "ALL",
+        "Speed": 0,
+        "Reach": 0,
+        "Weapon Power": 0,
+        "STR": 0,
+        "AGI": 0,
+        "WIS": 0,
+        "LUK": 0,
+        "Defence": 0,
+        "Misc 1 (Text)": "%_TOTAL_DAMAGE",
+        "Misc 1 (Value)": 100,
+        "Misc 2 (Text)": "0",
+        "Misc 2 (Value)": 0,
+        "Upgrade Slots Left": 0,
+        "Code (Name)": "EquipmentNametag46"
+    },
     "EquipmentNametagReplica0": {
         "Name": "Replica Nametag",
         "Sell Price": 500000000000,
@@ -36946,6 +36992,29 @@ raw_item_data = {
         "Misc 2 (Value)": 0,
         "Upgrade Slots Left": 0,
         "Code (Name)": "EquipmentNametagReplica45"
+    },
+    "EquipmentNametagReplica46": {
+        "Name": "Wreath Nametag",
+        "Sell Price": 1,
+        "Code (Type)": "aNametag",
+        "Type": "REPLICA_NAMETAG",
+        "Level Required (Craft)": 55,
+        "Level Required (Equip)": 1,
+        "Class": "ALL",
+        "Speed": 0,
+        "Reach": 0,
+        "Weapon Power": 0,
+        "STR": 0,
+        "AGI": 0,
+        "WIS": 0,
+        "LUK": 0,
+        "Defence": 0,
+        "Misc 1 (Text)": "%_TOTAL_DAMAGE",
+        "Misc 1 (Value)": 100,
+        "Misc 2 (Text)": "0",
+        "Misc 2 (Value)": 0,
+        "Upgrade Slots Left": 0,
+        "Code (Name)": "EquipmentNametagReplica46"
     },
     "EquipmentHats31": {
         "Name": "Smitty's Bubble Blowing Hat",
@@ -38649,6 +38718,29 @@ raw_item_data = {
         "Upgrade Slots Left": 5,
         "Code (Name)": "EquipmentHats152"
     },
+    "EquipmentHats153": {
+        "Name": "Comfy Fur Hat",
+        "Sell Price": 1,
+        "Code (Type)": "aHelmetMTX",
+        "Type": "PREMIUM_HELMET",
+        "Level Required (Craft)": 5,
+        "Level Required (Equip)": 1,
+        "Class": "ALL",
+        "Speed": 0,
+        "Reach": 0,
+        "Weapon Power": 0,
+        "STR": 0,
+        "AGI": 0,
+        "WIS": 0,
+        "LUK": 0,
+        "Defence": 0,
+        "Misc 1 (Text)": "%_CLASS_EXP_MULTI",
+        "Misc 1 (Value)": 1,
+        "Misc 2 (Text)": "0",
+        "Misc 2 (Value)": 0,
+        "Upgrade Slots Left": 5,
+        "Code (Name)": "EquipmentHats153"
+    },
     "EquipmentHats136": {
         "Name": "Bronze Tournament Spike Hat",
         "Sell Price": 1,
@@ -38855,6 +38947,75 @@ raw_item_data = {
         "Misc 2 (Value)": 0,
         "Upgrade Slots Left": 5,
         "Code (Name)": "EquipmentHats150"
+    },
+    "EquipmentHats154": {
+        "Name": "Bronze Tournament Honker",
+        "Sell Price": 1,
+        "Code (Type)": "aHelmetMTX",
+        "Type": "PREMIUM_HELMET",
+        "Level Required (Craft)": 69420,
+        "Level Required (Equip)": 1,
+        "Class": "ALL",
+        "Speed": 0,
+        "Reach": 0,
+        "Weapon Power": 0,
+        "STR": 0,
+        "AGI": 0,
+        "WIS": 0,
+        "LUK": 1,
+        "Defence": 0,
+        "Misc 1 (Text)": "0",
+        "Misc 1 (Value)": 0,
+        "Misc 2 (Text)": "0",
+        "Misc 2 (Value)": 0,
+        "Upgrade Slots Left": 5,
+        "Code (Name)": "EquipmentHats154"
+    },
+    "EquipmentHats155": {
+        "Name": "Silver Tournament Honker",
+        "Sell Price": 1,
+        "Code (Type)": "aHelmetMTX",
+        "Type": "PREMIUM_HELMET",
+        "Level Required (Craft)": 69420,
+        "Level Required (Equip)": 1,
+        "Class": "ALL",
+        "Speed": 0,
+        "Reach": 0,
+        "Weapon Power": 0,
+        "STR": 0,
+        "AGI": 0,
+        "WIS": 0,
+        "LUK": 1,
+        "Defence": 0,
+        "Misc 1 (Text)": "0",
+        "Misc 1 (Value)": 0,
+        "Misc 2 (Text)": "0",
+        "Misc 2 (Value)": 0,
+        "Upgrade Slots Left": 5,
+        "Code (Name)": "EquipmentHats155"
+    },
+    "EquipmentHats156": {
+        "Name": "Gold Tournament Honker",
+        "Sell Price": 1,
+        "Code (Type)": "aHelmetMTX",
+        "Type": "PREMIUM_HELMET",
+        "Level Required (Craft)": 69420,
+        "Level Required (Equip)": 1,
+        "Class": "ALL",
+        "Speed": 0,
+        "Reach": 0,
+        "Weapon Power": 0,
+        "STR": 0,
+        "AGI": 0,
+        "WIS": 0,
+        "LUK": 1,
+        "Defence": 0,
+        "Misc 1 (Text)": "0",
+        "Misc 1 (Value)": 0,
+        "Misc 2 (Text)": "0",
+        "Misc 2 (Value)": 0,
+        "Upgrade Slots Left": 5,
+        "Code (Name)": "EquipmentHats156"
     },
     "RGenh": {
         "Name": "Parchment of Enchantment",
@@ -41349,6 +41510,15 @@ raw_item_data = {
         "Description": "fallEvent2",
         "Code (Name)": "CardsY25"
     },
+    "CardsY26": {
+        "Name": "DONTFILL",
+        "Sell Price": 1,
+        "Code (Type)": "dCard",
+        "Type": "CARD",
+        "Level Required (Craft)": 2,
+        "Description": "xmasEvent5",
+        "Code (Name)": "CardsY26"
+    },
     "CardsZ0": {
         "Name": "DONTFILL",
         "Sell Price": 1,
@@ -41601,5 +41771,5 @@ raw_item_data = {
         "Description": "fm rat",
         "Code (Name)": "CardsZ27"
     },
-    "_hash": "b54ebc4d675d41a800e98685429f946bb8280b04ec6cd1db7a2d18a415e8b397"
+    "_hash": "5c1e33757d6766b4c12dd01fa2db3732719a203017debdd593658e3e6b250789"
 }

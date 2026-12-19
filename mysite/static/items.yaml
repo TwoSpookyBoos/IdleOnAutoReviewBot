@@ -318,7 +318,12 @@ EquipmentHats147: Warlock Hat
 EquipmentHats148: Bronze Tournament Conehead
 EquipmentHats149: Silver Tournament Conehead
 EquipmentHats150: Gold Tournament Conehead
+EquipmentHats151: Brimstone Fullhelm
 EquipmentHats152: Diggy Diggy Hat
+EquipmentHats153: Comfy Fur Hat
+EquipmentHats154: Bronze Tournament Honker
+EquipmentHats155: Silver Tournament Honker
+EquipmentHats156: Gold Tournament Honker
 EquipmentHatsBeg1: Ice Cream Sundae
 TestObj13: Viking Cap
 TestObj14: Trojan Helmet
@@ -336,6 +341,7 @@ EquipmentPunching9: Crackled Skull Destroyer
 EquipmentPunching10: Pentastud Slapper
 EquipmentPunching11: Mittens of the Gods
 EquipmentPunching12: Talon of the Hawk
+EquipmentPunching13: Brimstone Bruisers
 TestObj1: Wooden Spear
 TestObj2: Steel Spear
 TestObj3: Royal Bayonet
@@ -357,6 +363,7 @@ EquipmentSword7: Skull Lance
 EquipmentSword8: Elegant Spear
 EquipmentSword9: Massive Godbreaker
 EquipmentSword10: Sabertoothed Gorehacker
+EquipmentSword11: Brimstone Warraxe
 EquipmentBows1: Wooden Bow
 #EquipmentBows2 has an image, but no item definition
 EquipmentBows3: Birch Longbow
@@ -372,6 +379,7 @@ EquipmentBows12: Spine Tingler Sniper
 EquipmentBows13: Pristine Longbow
 EquipmentBows14: Doublestring Godshooter
 EquipmentBows15: Raptor Shardslinger
+EquipmentBows16: Brimstone Launcher
 EquipmentWands1: Gnarled Wand
 EquipmentWands2: Quarterstaff
 EquipmentWands3: Spriggly Storm
@@ -386,6 +394,7 @@ EquipmentWands11: Staff of the Undead Plague
 EquipmentWands12: Sparky Marble Staff
 EquipmentWands13: Magnifique Godcaster
 EquipmentWands14: Beastly Orblauncher
+EquipmentWands15: Brimstone Aegistaff
 EquipmentShirts1: Orange Tee
 EquipmentShirts2: Blue Tee
 EquipmentShirts3: Black Tee
@@ -427,6 +436,7 @@ EquipmentShirts38: Robe of the Gods
 EquipmentShirts39: Emperor Sokutai Ho
 EquipmentShirts40: Mining Overalls
 EquipmentShirts41: Prehistoric Parka
+EquipmentShirts42: Brimstone Armament
 EquipmentPants1: Torn Jeans
 EquipmentPants2: Copper Platelegs
 EquipmentPants3: Iron Platelegs
@@ -458,6 +468,7 @@ EquipmentPants29: Marbiglass Legplates
 EquipmentPants30: Tatters of the Gods
 EquipmentPants31: Emperor Zubon
 EquipmentPants32: Prehistoric Pantaloons
+EquipmentPants33: Brimstone Stronguards
 EquipmentShoes1: Copper Boots
 EquipmentShoes2: Eyern Boots
 EquipmentShoes3: Gold Boots
@@ -499,6 +510,7 @@ EquipmentShoes38: Drip of the Gods
 EquipmentShoes39: Divvy Slippers
 EquipmentShoes40: Emperor Geta
 EquipmentShoes41: Prehistoric Bracers
+EquipmentShoes42: Brimstone Battleboots
 EquipmentPendant1: Mint Icey
 EquipmentPendant2: Strawbu Icey
 EquipmentPendant3: Rok Road Icey
@@ -1679,6 +1691,7 @@ EquipmentNametag41: All That Glitters Nametag
 EquipmentNametag42: Singed Nametag
 EquipmentNametag44: Spooky Scary Nametag
 EquipmentNametag45: Evermine Nametag
+EquipmentNametag46: Wreath Nametag
 EquipmentNametagReplica0: Replica Nametag
 EquipmentNametagReplica1: Riftwalker Nametag
 EquipmentNametagReplica2: Lava's Awesome Nametag
@@ -1725,6 +1738,7 @@ EquipmentNametagReplica42: Singed Nametag
 EquipmentNametagReplica43: Tome Immortal Nametag
 EquipmentNametagReplica44: Spooky Scary Nametag
 EquipmentNametagReplica45: Evermine Nametag
+EquipmentNametagReplica46: Wreath Nametag
 EquipmentKeychain0: Simple Key Chain
 EquipmentKeychain1: Leafy Chain
 EquipmentKeychain2: Red Sneaker Chain
@@ -1822,6 +1836,7 @@ EquipmentTools13: Skewered Snek
 EquipmentTools14: Marbiglass Pickaxe
 EquipmentTools15: Destroyer of the Mollo Gomme
 EquipmentTools16: Prehistoric Pickaxe
+EquipmentTools17: Brimstone Pickaxe
 EquipmentToolsHatchet0: Old Hatchet
 EquipmentToolsHatchet1: Iron Hatchet
 EquipmentToolsHatchet2: Golden Axe
@@ -1837,6 +1852,7 @@ EquipmentToolsHatchet10: Annihilator of the Yggdrasil
 EquipmentToolsHatchet11: Grumbie the Hatchet Hammer
 EquipmentToolsHatchet12: Marbiglass Hatchet
 EquipmentToolsHatchet13: Prehistoric Choppah
+EquipmentToolsHatchet14: Brimstone Choppah
 FishingRod1: Wood Fishing Rod
 FishingRod2: Copper Fish Rod
 FishingRod3: Iron Fishing Rod
@@ -1850,6 +1866,7 @@ FishingRod10: Dreadlo Rod
 FishingRod11: Marbiglass Rod
 FishingRod12: Angler of the Iliunne
 FishingRod13: Prehistoric Rod
+FishingRod14: Brimstone Rod
 CatchingNet1: Bug Net
 CatchingNet2: Copper Netted Net
 CatchingNet3: Reinforced Net
@@ -1863,6 +1880,7 @@ CatchingNet10: Dreadlo Matted Netting
 CatchingNet11: Marbiglass Netting
 CatchingNet12: Wrangler of the Qoxzul
 CatchingNet13: Prehistoric Net
+CatchingNet14: Brimstone Netting
 TrapBoxSet1: Cardboard Traps
 TrapBoxSet2: Silkskin Traps
 TrapBoxSet3: Wooden Traps
@@ -1874,6 +1892,7 @@ TrapBoxSet8: Egalitarian Traps
 TrapBoxSet9: Forbidden Traps
 TrapBoxSet10: Containment of the Zrgyios
 TrapBoxSet11: Prehistoric Traps
+TrapBoxSet12: Brimstone Traps
 WorshipSkull1: Wax Skull
 WorshipSkull2: Ceramic Skull
 WorshipSkull3: Horned Skull
@@ -1886,6 +1905,7 @@ WorshipSkull9: Dreadnaught Skull
 WorshipSkull10: Cultist Skull
 WorshipSkull11: Crystal Skull of Esquire Vnoze
 WorshipSkull12: Crystal Skull of Esquire Vnoze
+WorshipSkull13: Brimstone Skull
 DNAgun0: Sappy DNA Splicer
 DNAgun1: Bolstered DNA Splicer
 DNAgun2: Double Barreled DNA Splicer
@@ -2183,11 +2203,11 @@ DungWeaponPunchE2: Eclectic Ordeal II
 DungWeaponPunchE3: Eclectic Ordeal III
 DungWeaponPunchE4: Eclectic Ordeal IV
 DungWeaponPunchE5: Eclectic Ordeal V
-DungWeaponPunchF1: Eclectic Ordeal I
-DungWeaponPunchF2: Eclectic Ordeal II
-DungWeaponPunchF3: Eclectic Ordeal III
-DungWeaponPunchF4: Eclectic Ordeal IV
-DungWeaponPunchF5: Eclectic Ordeal V
+DungWeaponPunchF1: Knuckle Sabres I
+DungWeaponPunchF2: Knuckle Sabres II
+DungWeaponPunchF3: Knuckle Sabres III
+DungWeaponPunchF4: Knuckle Sabres IV
+DungWeaponPunchF5: Knuckle Sabres V
 DungWeaponSwordA1: Wooden Spear I
 DungWeaponSwordA2: Wooden Spear II
 DungWeaponSwordA3: Wooden Spear III
