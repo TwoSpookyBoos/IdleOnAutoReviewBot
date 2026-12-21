@@ -24,7 +24,7 @@ class VaultUpgrade:
     def __init__(
         self, name: str, index: int, level: int, cost_base: int, cost_increment: float,
         max_level: int, value_per_level: int, unlock_requirement: int, description: str,
-        scaling_value: bool, vault_section: int
+        scaling_value: bool, vault_section: int, base_max_level: int
     ):
         self.name = name
         self.index = index
@@ -32,6 +32,9 @@ class VaultUpgrade:
         self.image = f"vault-upgrade-{index}"
         self.cost_base = cost_base
         self.cost_increment = cost_increment
+        # Max LV from game data, without Potluck Pack, Gilded Awnings or Glimbo trades.
+        # Progression tiers target this: Glimbo trades raise max_level without limit.
+        self.base_max_level = base_max_level
         self.max_level = max_level
         self.value_per_level = value_per_level
         self.unlock_requirement = unlock_requirement
@@ -143,6 +146,7 @@ class Vault:
                 description=upgrade["Description"],
                 scaling_value=upgrade["Scaling Value"],
                 vault_section=upgrade["Vault Section"],
+                base_max_level=upgrade["Max Level"],
             )
 
         self._by_index: dict[int, VaultUpgrade] = {

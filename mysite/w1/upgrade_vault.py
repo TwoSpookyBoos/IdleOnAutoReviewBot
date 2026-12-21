@@ -25,13 +25,19 @@ def getProgressionTiersAdviceGroup() -> tuple[AdviceGroup, int, int, int]:
     for tier_number, requirements in vault_progressionTiers.items():
         subgroup_label = build_subgroup_label(tier_number, max_tier)
 
+        # 'Include' and 'Exclude' tiers target base_max_level, not max_level:
+        # Glimbo trades raise max_level without limit, unlike the tier costs
         if 'Include' in requirements:
             for upgrade_name in requirements['Include']:
-                if upgrades[upgrade_name].level < upgrades[upgrade_name].max_level:
+                upgrade_details = upgrades[upgrade_name]
+                if upgrade_details.level < upgrade_details.base_max_level:
                     add_subgroup_if_available_slot(vault_AdviceDict['Tiers'], subgroup_label)
                     if subgroup_label in vault_AdviceDict['Tiers']:
                         vault_AdviceDict['Tiers'][subgroup_label].append(
-                            upgrades[upgrade_name].get_tier_advice(session_data.account.vault.total_upgrades)
+                            upgrade_details.get_tier_advice(
+                                session_data.account.vault.total_upgrades,
+                                upgrade_details.base_max_level,
+                            )
                         )
         elif 'Levels' in requirements:
             for upgrade_name, target_level in requirements['Levels'].items():
@@ -46,11 +52,14 @@ def getProgressionTiersAdviceGroup() -> tuple[AdviceGroup, int, int, int]:
             max_index = requirements.get('Max Index', len(upgrades))
             for upgrade_name, upgrade_details in session_data.account.vault.upgrades.items():
                 if upgrade_name not in requirements['Exclude'] and upgrade_details.index <= max_index:
-                    if upgrade_details.level < upgrade_details.max_level:
+                    if upgrade_details.level < upgrade_details.base_max_level:
                         add_subgroup_if_available_slot(vault_AdviceDict['Tiers'], subgroup_label)
                         if subgroup_label in vault_AdviceDict['Tiers']:
                             vault_AdviceDict['Tiers'][subgroup_label].append(
-                                upgrade_details.get_tier_advice(session_data.account.vault.total_upgrades)
+                                upgrade_details.get_tier_advice(
+                                    session_data.account.vault.total_upgrades,
+                                    upgrade_details.base_max_level,
+                                )
                             )
 
         if subgroup_label not in vault_AdviceDict['Tiers'] and tier_Vault == tier_number - 1:

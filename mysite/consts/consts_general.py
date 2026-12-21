@@ -558,9 +558,9 @@ key_cards = 'Cards0'
 cards_max_level = 7
 star_tiers = ['Unlock', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Ruby', 'Majestic']
 
-# `CardSets = function` in source. Last updated in v2.528.0
+# `CardSets = function` in source. Last updated in v2.564
 #Please note: `IDforCardSETbonus` has the same set bonus info, but is in a different order than CardStuff. Don't use that.
-CardSets = [["{%_EXP_if_below_Lv_50", "8", "CardSet0.png"],["{%_All_Food_Effect", "10", "CardSet1.png"],["{%_Skill_Efficiency", "8", "CardSet2.png"],["{%_Skill_EXP_Gain", "5", "CardSet3.png"],["{%_DEF_and_ACC", "5", "CardSet4.png"],["{%_Skill_AFK_Gain_Rate", "2", "CardSet5.png"],["{%_Crit_Chance", "6", "CardSet6.png"],["{%_Fight_AFK_Gain_Rate", "2", "CardSet8.png"],["{%_Multikill_Per_Tier", "6", "CardSet9.png"],["{%_Class_Exp_(Multi)", "10", "CardSet10.png"],["{%_more_Dungeon_Credits", "5", "CardSet7.png"],["{%_Dmg,_Drop,_and_EXP", "6", "CardSet26.png"],["{%_Drop_Rate", "7", "CardSet25.png"],["_", "7", "Blank.png"],["_", "7", "Blank.png"],]
+CardSets = ["{%_EXP_if_below_Lv_50 8 CardSet0.png".split(" "), "{%_All_Food_Effect 10 CardSet1.png".split(" "), "{%_Skill_Efficiency 8 CardSet2.png".split(" "), "{%_Skill_EXP_Gain 5 CardSet3.png".split(" "), "{%_DEF_and_ACC 5 CardSet4.png".split(" "), "{%_Skill_AFK_Gain_Rate 2 CardSet5.png".split(" "), "{%_Crit_Chance 6 CardSet6.png".split(" "), "{%_Fight_AFK_Gain_Rate 2 CardSet8.png".split(" "), "{%_Multikill_Per_Tier 6 CardSet9.png".split(" "), "{%_Class_Exp_(Multi) 10 CardSet10.png".split(" "), "{%_Skill_Exp_(Multi) 25 CardSet11.png".split(" "), "{%_more_Dungeon_Credits 5 CardSet7.png".split(" "), "{%_Dmg,_Drop,_and_EXP 6 CardSet26.png".split(" "), "{%_Drop_Rate 7 CardSet25.png".split(" "), "_ 7 Blank.png".split(" ")]
 cardset_identifiers = [set_details[0] for set_details in CardSets]
 
 cardset_names = [
@@ -574,12 +574,13 @@ cardset_names = [
     "Smolderin' Plateau",
     "Spirited Valley",
     "Shimmerfin Deep",
+    "Extreme Resources",
     "Dungeons",
     "Bosses n Nightmares",
     "Events",
 ]
 
-# `CardStuff = function` in source. Last updated in v2.550
+# `CardStuff = function` in source. Last updated in v2.564
 card_raw_data = [
     [
         ["mushG", "A0", "5", "+{_Base_HP", "12"],
@@ -826,6 +827,24 @@ card_raw_data = [
         ["Blank", "A0", "10", "+{%_Base_HP", "3"],
     ],
     [
+        ["Ore1", "K1", "10000", "+{%_Mining_Effncy_Multi_(Passive)", "25"],
+        ["Ore2", "K2", "20000", "+{%_Mining_EXP_Multi_(Passive)", "80"],
+        ["Ore3", "K3", "50000", "+{%_Mining_Effncy_Multi_(Passive)", "50"],
+        ["Ore4", "K4", "100000", "+{%_Multi_Ore_Drop_(Passive)", "5"],
+        ["Ore5", "K5", "200000", "+{%_Mining_EXP_Multi_(Passive)", "150"],
+        ["Ore6", "K6", "350000", "+{%_Mining_Effncy_Multi_(Passive)", "75"],
+        ["Ore7", "K7", "500000", "+{%_Mining_Effncy_Multi_(Passive)", "100"],
+        ["Ore8", "K8", "1000000", "+{%_Mining_EXP_Multi_(Passive)", "250"],
+        ["Ore9", "K9", "2000000", "+{%_Multi_Ore_Drop_(Passive)", "7"],
+        ["Ore10", "K10", "2500000", "+{%_Mining_EXP_Multi_(Passive)", "300"],
+        ["Ore11", "K11", "5000000", "+{%_Mining_Effncy_Multi_(Passive)", "150"],
+        ["Ore12", "K12", "10000000", "+{%_Mining_EXP_Multi_(Passive)", "500"],
+        ["Ore13", "K13", "20000000", "+{%_Mining_Effncy_Multi_(Passive)", "200"],
+        ["Ore14", "K14", "35000000", "+{%_Multi_Ore_Drop_(Passive)", "18"],
+        ["Blank", "A0", "10", "+{%", "3"],
+        ["Blank", "A0", "10", "+{%", "3"],
+    ],
+    [
         ["frogP", "X0", "1.5", "+{_Base_Dungeon_MP", "2"],
         ["frogD", "X1", "2", "+{%_Block_Chance", "2"],
         ["frogY", "X2", "2", "+{_Base_Dungeon_Damage", "1.5"],
@@ -912,7 +931,7 @@ card_raw_data = [
         ["luckEvent2", "Y23", "5", "+{%_Money_from_Monsters", "4"],
         ["anni5Event1", "Y24", "6", "+{%_Gold_Food_Effect_(Passive)", "5", ],
         ["fallEvent2", "Y25", "5", "+{%_Total_Damage_(Passive)", "1", ],
-        ["Blank", "A0", "10", "+{%_Base_HP", "3"],
+        ["xmasEvent5", "Y26", "6", "+{%_Class_EXP_(Passive)", "2"],
         ["Blank", "A0", "10", "+{%_Base_HP", "3"],
         ["Blank", "A0", "10", "+{%_Base_HP", "3"],
         ["Blank", "A0", "10", "+{%_Base_HP", "3"],
@@ -1188,7 +1207,7 @@ gem_shop_optlacc_dict = {
 
 
 # Names of the bundles aren't stored, but descriptions can be found in Source Code: GemPopupBundleMessages = function ()
-# Last updated in v2.562
+# Last updated in v2.564
 gem_shop_bundles_dict = {
     'bun_a': 'Lava Supporter Pack',
     'bun_b': 'New Year Pack',
@@ -1255,6 +1274,7 @@ gem_shop_bundles_dict = {
     'ban_o': "Cathie's Big Day Pack",
     "ban_p": "Dig Dug Pack",
     "ban_q": "Ore Muncher Pack",
+    "ban_r": "Cozy Giftmas Pack",
 }
 
 #Guild
@@ -1447,13 +1467,6 @@ equipment_by_bonus_dict = {
 
         ## Equipment
         # Helmets
-        "Prehistoric Battlehair": {
-            "Type": "Helmet",
-            "Limited": False,
-            "Misc1": {"Bonus": "DropRate", "Value": 70},
-            "Misc2": {"Bonus": "ClassExpMulti", "Value": 50},
-            "Image": "prehistoric-battlehair",
-        },
         'Emperor Kabuto': {'Type': 'Helmet', 'Limited': False, 'Misc1': {'Bonus': 'DropRate', 'Value': 25}, 'Misc2': {'Bonus': 'MultikillPerTier', 'Value': 30}, 'Image': 'emperor-kabuto'},
         'Crown of the Gods': {'Type': 'Helmet', 'Limited': False, 'Misc1': {'Bonus': 'DropRate', 'Value': 15}, 'Misc2': {'Bonus': 'MultikillPerTier', 'Value': 22}, 'Image': 'crown-of-the-gods'},
         'Skulled Helmet of the Divine': {'Type': 'Helmet', 'Limited': False, 'Misc1': {'Bonus': 'Damage', 'Value': 30}, 'Misc2': {'Bonus': 'DropRate', 'Value': 10}, 'Image': 'skulled-helmet-of-the-divine'},
