@@ -17,7 +17,6 @@ from models.general.dungeons import Dungeons
 from models.general.event_shop import EventShop
 from models.general.family_bonuses import FamilyBonuses
 from models.general.friend_bonuses import FriendBonuses
-from models.general.golden_food import calculate_golden_food_multis
 from models.general.gem_shop import GemShop
 from models.general.greenstacks import GreenStacks
 from models.general.guild_bonuses import GuildBonuses
@@ -743,31 +742,6 @@ class Account:
             self.event_points_shop['Smiley Statue'].owned,
             self.vault.upgrades['Statue Bonanza'].total_value,
         )
-        self.beanstalk.calculate_unlocked_tier(self.sneaking.emporium)
-        self.beanstalk.calculate_golden_food_multi(calculate_golden_food_multis(
-            characters=self.characters,
-            best_talent_level=self.get_best_talent_level,
-            companions=self.companions,
-            armor_sets=self.armor_sets,
-            family_bonuses=self.family_bonuses,
-            death_note=self.death_note,
-            sigils=self.alchemy_p2w.sigils,
-            star_signs=self.star_signs,
-            breeding=self.breeding,
-            tesseract=self.tesseract,
-            cards=self.cards,
-            achievements=self.achievements,
-            jelly_operator=self.jelly_operator,
-            stamps=self.stamps,
-            meals=self.meals,
-            bribes=self.bribes,
-            pristine_charms=self.sneaking.pristine_charms,
-            ballot=self.ballot,
-            legend_talents=self.legend_talents,
-            vault=self.vault,
-            alchemy_bubbles=self.alchemy_bubbles,
-        ))
-        self.beanstalk.calculate_bonuses()
         self.printer.calculate_sample_rate(
             snow_slurry=self.alchemy_vials['Snow Slurry (Snow Ball)'].value,
             sample_it=self.alchemy_bubbles['Sample It'].base_value,
