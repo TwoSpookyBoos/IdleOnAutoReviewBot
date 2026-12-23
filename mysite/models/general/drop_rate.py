@@ -458,7 +458,6 @@ class DropRate:
         glimbo,
         minehead,
         family_bonuses,
-        beanstalk,
         star_signs,
         tesseract,
         prayers,
@@ -518,7 +517,6 @@ class DropRate:
                 research=research,
                 family_bonuses=family_bonuses,
                 gallery=gallery,
-                beanstalk=beanstalk,
                 star_signs=star_signs,
                 breeding=breeding,
                 tesseract=tesseract,
@@ -756,7 +754,6 @@ class DropRate:
         research,
         family_bonuses,
         gallery,
-        beanstalk,
         star_signs,
         breeding,
         tesseract,
@@ -841,7 +838,7 @@ class DropRate:
             character.get_gear_misc_bonus(gown_drop_rate_codename, well_dressed)
         )
 
-        dr.golden_food = beanstalk.get_golden_food_bonus(character, golden_food_stat)
+        dr.golden_food = character.get_golden_food_bonus(golden_food_stat)
 
         # Star Signs
         dr.silkrode_nanochip_equipped = (

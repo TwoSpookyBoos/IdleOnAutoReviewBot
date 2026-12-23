@@ -822,7 +822,6 @@ class Account:
             glimbo=self.glimbo,
             minehead=self.minehead,
             family_bonuses=self.family_bonuses,
-            beanstalk=self.beanstalk,
             star_signs=self.star_signs,
             tesseract=self.tesseract,
             prayers=self.prayers,

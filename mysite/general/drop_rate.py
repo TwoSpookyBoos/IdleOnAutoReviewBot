@@ -461,7 +461,6 @@ def get_drop_rate_player_advice_groups() -> TabbedAdviceGroup:
     drop_rate = session_data.account.drop_rate
     royal_armory = session_data.account.royal_armory
     royal_guardian_family = session_data.account.family_bonuses['Royal Guardian']
-    beanstalk = session_data.account.beanstalk
     for index, character in enumerate(session_data.account.characters):
         dr = drop_rate.characters[index]
 
@@ -515,9 +514,7 @@ def get_drop_rate_player_advice_groups() -> TabbedAdviceGroup:
         equipment_advice_by_slot = dr.get_equipment_advice()
 
         # Golden Food
-        golden_food_advice = beanstalk.get_golden_food_bonus_advice(
-            character, golden_food_stat
-        )
+        golden_food_advice = character.get_golden_food_bonus_advice(golden_food_stat)
 
         # Star Signs. Nanochip and Seraph modify the signs below
         star_signs_advice = [

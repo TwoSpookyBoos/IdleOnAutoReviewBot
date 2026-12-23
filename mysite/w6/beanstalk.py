@@ -101,9 +101,10 @@ def process_progression_deposit_tier(
 
 
 def getGoldFoodBonusAdviceSections() -> AdviceGroup:
+    beanstalk = session_data.account.beanstalk
     food_list_advice = [
-        deposited.get_bonus_advice(False)
-        for deposited in session_data.account.beanstalk.values()
+        deposited.get_bonus_advice(beanstalk.golden_food_multi, False)
+        for deposited in beanstalk.values()
     ]
     for advice in food_list_advice:
         advice.mark_advice_completed()
