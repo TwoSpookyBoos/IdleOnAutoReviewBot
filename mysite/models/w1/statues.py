@@ -159,13 +159,16 @@ class Statues(dict[str, Statue]):
             ]
         )
 
-    def _voodoo_multi(self) -> float:
+    def _voodoo_level(self) -> int:
         # Depends on: Voodoo Statufication levels
         account = session_data.account
         voodoo = talents["Voodoo Statufication"]
         # Talents under 100 get no bonus levels, so any character works
-        level = account.get_best_talent_level(voodoo.index, account.characters.safe[0])
-        return ValueToMulti(voodoo.value_at_level(level))
+        return account.get_best_talent_level(voodoo.index, account.characters.safe[0])
+
+    def _voodoo_multi(self) -> float:
+        voodoo = talents["Voodoo Statufication"]
+        return ValueToMulti(voodoo.value_at_level(self._voodoo_level()))
 
     def _zenith_multi(self) -> float:
         # Depends on: zenith_market['TRUE ZEN']
@@ -178,26 +181,27 @@ class Statues(dict[str, Statue]):
         return ValueToMulti(30 * smiley_statue.owned)
 
     def get_multi_advices(self) -> list[Advice]:
-        # Depends on: zenith_market['TRUE ZEN'], meritocracy[26],
+        # Depends on: Voodoo Statufication max levels, zenith_market['TRUE ZEN'],
+        # meritocracy[26], event_points_shop['Smiley Statue'],
         # vault.upgrades['Statue Bonanza']
         account = session_data.account
+        voodoo = talents["Voodoo Statufication"]
         return [
-            self._get_voodoo_advice(),
+            self._get_total_multi_advice(),
+            voodoo.get_bonus_advice(
+                "Voidwalker {{talent|#library}}",
+                account.characters.get_max_talent_level(voodoo),
+                "% higher Statue bonuses",
+                self._voodoo_level(),
+            ),
             self._get_onyx_advice(),
+            self._get_zenith_advice(),
             account.zenith_market["TRUE ZEN"].get_advice(),
             account.meritocracy[26].get_bonus_advice(),
-            self._get_event_shop_advice(),
-            self._get_dragon_advice(),
+            account.event_points_shop["Smiley Statue"].get_bonus_advice(),
+            self["Dragon Statue"].get_advice(link_to_section=False),
             account.vault.get_upgrade_advice("Statue Bonanza"),
-            self._get_total_multi_advice(),
         ]
-
-    def _get_voodoo_advice(self) -> Advice:
-        return Advice(
-            label=f"Voidwalker {{{{talent|#library}}}} - Voodoo Statufication: "
-            f"{round(self._voodoo_multi(), 2):g}x",
-            picture_class="voodoo-statufication",
-        )
 
     def _get_onyx_advice(self) -> Advice:
         # Depends on: sailing.artifacts['The Onyx Lantern']
@@ -207,29 +211,24 @@ class Statues(dict[str, Statue]):
                 "Higher bonuses from Onyx or higher Statues"
             )
         return Advice(
-            label=f"Onyx base bonus: {2 * self.onyx_unlocked}/2x",
+            label="Onyx base bonus: 2x",
             picture_class="onyx-tools",
             progression=int(self.onyx_unlocked),
             goal=1,
         )
 
-    def _get_event_shop_advice(self) -> Advice:
-        # Depends on: event_points_shop['Smiley Statue']
-        smiley_statue = session_data.account.event_points_shop["Smiley Statue"]
-        return Advice(
-            label=f"{{{{Event Shop|#event-shop}}}} - Smiley Statue: "
-            f"{round(self._event_shop_multi(), 2):g}/1.3x",
-            picture_class=smiley_statue.image,
-            progression=int(smiley_statue.owned),
-            goal=1,
+    def _get_zenith_advice(self) -> Advice:
+        # TRUE ZEN is added to the base +50% of Zenith statues
+        total = (
+            f"<br>Zenith statues with TRUE ZEN: {round(self._zenith_multi(), 2):g}x"
+            if self.zenith_unlocked
+            else ""
         )
-
-    def _get_dragon_advice(self) -> Advice:
-        dragon = self["Dragon Statue"]
         return Advice(
-            label=f"Level {dragon.level} Dragon Statue: "
-            f"{round(dragon.as_multi, 3):g}x",
-            picture_class=dragon.image,
+            label=f"Zenith base bonus: +50%{total}",
+            picture_class="zenith-cluster",
+            progression=int(self.zenith_unlocked),
+            goal=1,
         )
 
     def _get_total_multi_advice(self) -> Advice:
