@@ -1,5 +1,5 @@
 from functools import cached_property
-from math import floor
+from math import floor, prod
 
 from consts.consts_autoreview import EmojiType, ValueToMulti
 from consts.consts_w1 import (
@@ -9,12 +9,10 @@ from consts.consts_w1 import (
     statue_type_dict,
     statues_dict,
 )
-from consts.idleon.lava_func import lava_func
 from models.advice.advice import Advice
 from models.general.character import Character
-from models.general.event_shop import EventShopBonus
 from models.general.session_data import session_data
-from utils.all_talentsDict import all_talentsDict
+from models.general.talents import talents
 from utils.logging import get_logger
 from utils.number_formatting import parse_number, round_and_trim
 from utils.safer_data_handling import safe_loads, safer_convert, safer_index
@@ -29,7 +27,15 @@ vault_statues = [statues_dict[i]["Name"] for i in [0, 1, 2, 6]]
 
 
 class Statue:
-    def __init__(self, info: dict, level: int, type_number: int, best_character: str):
+    def __init__(
+        self,
+        statues: "Statues",
+        info: dict,
+        level: int,
+        type_number: int,
+        best_character: str,
+    ):
+        self.statues = statues
         self.name: str = info["Name"]
         self.item_name: str = info["ItemName"]
         self.effect: str = info["Effect"]
@@ -40,15 +46,39 @@ class Statue:
         self.type_number: int = type_number
         self.type: str = statue_type_dict.get(type_number, "UnknownType")
         self.image: str = kebab(f"{self.type} {self.name}")
-        self.value: float = self.base_value
         # A Normal statue counts the logged in character's level, `level` is the
         # highest of them
         self.best_character: str = best_character if type_number == 0 else ""
 
-    def calculate_value(self, multis: list[float]):
-        self.value = self.base_value * self.level
-        for multi in multis:
-            self.value *= multi
+    @cached_property
+    def value(self) -> float:
+        # Depends on: sailing.artifacts['The Onyx Lantern'],
+        # vault.upgrades['Statue Bonanza'], meritocracy[26]
+        account = session_data.account
+        statues = self.statues
+        applied = [
+            (
+                account.sailing.artifacts["The Onyx Lantern"].as_multi
+                if self.type_number >= onyx_type_number
+                else 1
+            ),
+            statues._zenith_multi() if self.type_number >= zenith_type_number else 1,
+            (
+                account.vault.upgrades["Statue Bonanza"].total_value
+                if self.name in vault_statues
+                else 1
+            ),
+            statues._voodoo_multi(),
+            # Dragon boosts every other statue
+            1 if self.name == "Dragon Statue" else statues["Dragon Statue"].as_multi,
+            statues._event_shop_multi(),
+            ValueToMulti(account.meritocracy[26].value),
+        ]
+        return prod(applied, start=self.base_value * self.level)
+
+    @property
+    def as_multi(self) -> float:
+        return ValueToMulti(self.value)
 
     def get_advice(self, link_to_section: bool = True) -> Advice:
         spacer = " " if not self.effect.startswith("%") else ""
@@ -107,16 +137,8 @@ class Statues(dict[str, Statue]):
 
         for index, info in statues_dict.items():
             self[info["Name"]] = Statue(
-                info, levels[index], raw_types[index], best_characters[index]
+                self, info, levels[index], raw_types[index], best_characters[index]
             )
-
-        self.voodoo_multi: float = 1
-        self.onyx_multi: float = 1
-        self.zenith_multi: float = 1
-        self.merit_multi: float = 1
-        self.event_shop_multi: float = 1
-        self.vault_multi: float = 1
-        self.dragon_multi: float = 1
 
     @cached_property
     def maxed_count(self) -> int:
@@ -124,57 +146,64 @@ class Statues(dict[str, Statue]):
 
     @property
     def total_multi(self) -> float:
-        return (
-            self.voodoo_multi
-            * self.onyx_multi
-            * self.zenith_multi
-            * self.dragon_multi
-            * self.event_shop_multi
-            * self.merit_multi
+        # Depends on: sailing.artifacts['The Onyx Lantern'], meritocracy[26]
+        account = session_data.account
+        return prod(
+            [
+                self._voodoo_multi(),
+                account.sailing.artifacts["The Onyx Lantern"].as_multi,
+                self._zenith_multi(),
+                self["Dragon Statue"].as_multi,
+                self._event_shop_multi(),
+                ValueToMulti(account.meritocracy[26].value),
+            ]
         )
 
-    def calculate_values(
-        self,
-        voodoo_talent_levels: list[int],
-        onyx_lantern_multi: float,
-        true_zen_value: float,
-        meritocracy_value: float,
-        smiley_statue_owned: bool,
-        vault_multi: float,
-    ):
-        # Best Voodoo Statufication across Voodoo Masters
-        voodoo = all_talentsDict[56]
-        self.voodoo_multi = ValueToMulti(
-            max(
-                (
-                    lava_func(voodoo["funcX"], level, voodoo["x1"], voodoo["x2"])
-                    for level in voodoo_talent_levels
-                ),
-                default=0,
-            )
-        )
-        self.onyx_multi = onyx_lantern_multi
-        self.zenith_multi = ValueToMulti(50 + floor(true_zen_value))
-        self.merit_multi = ValueToMulti(meritocracy_value)
-        self.event_shop_multi = ValueToMulti(30 * smiley_statue_owned)
-        self.vault_multi = vault_multi
+    def _voodoo_level(self) -> int:
+        # Depends on: Voodoo Statufication levels
+        account = session_data.account
+        voodoo = talents["Voodoo Statufication"]
+        # Talents under 100 get no bonus levels, so any character works
+        return account.get_best_talent_level(voodoo.index, account.characters.safe[0])
 
-        # Dragon boosts every other statue, so goes first
-        dragon = self["Dragon Statue"]
-        dragon.calculate_value(self._statue_multis(dragon, []))
-        self.dragon_multi = ValueToMulti(dragon.value)
-        for statue in self.values():
-            if statue is not dragon:
-                statue.calculate_value(self._statue_multis(statue, [self.dragon_multi]))
+    def _voodoo_multi(self) -> float:
+        voodoo = talents["Voodoo Statufication"]
+        return ValueToMulti(voodoo.value_at_level(self._voodoo_level()))
 
-    def get_voodoo_advice(self) -> Advice:
-        return Advice(
-            label=f"Voidwalker {{{{talent|#library}}}} - Voodoo Statufication: "
-            f"{round(self.voodoo_multi, 2):g}x",
-            picture_class="voodoo-statufication",
-        )
+    def _zenith_multi(self) -> float:
+        # Depends on: zenith_market['TRUE ZEN']
+        true_zen = session_data.account.zenith_market["TRUE ZEN"]
+        return ValueToMulti(50 + floor(true_zen.value))
 
-    def get_onyx_advice(self) -> Advice:
+    def _event_shop_multi(self) -> float:
+        # Depends on: event_points_shop['Smiley Statue']
+        smiley_statue = session_data.account.event_points_shop["Smiley Statue"]
+        return ValueToMulti(30 * smiley_statue.owned)
+
+    def get_multi_advices(self) -> list[Advice]:
+        # Depends on: Voodoo Statufication max levels, zenith_market['TRUE ZEN'],
+        # meritocracy[26], event_points_shop['Smiley Statue'],
+        # vault.upgrades['Statue Bonanza']
+        account = session_data.account
+        voodoo = talents["Voodoo Statufication"]
+        return [
+            self._get_total_multi_advice(),
+            voodoo.get_bonus_advice(
+                "Voidwalker {{talent|#library}}",
+                account.characters.get_max_talent_level(voodoo),
+                "% higher Statue bonuses",
+                self._voodoo_level(),
+            ),
+            self._get_onyx_advice(),
+            self._get_zenith_advice(),
+            account.zenith_market["TRUE ZEN"].get_advice(),
+            account.meritocracy[26].get_bonus_advice(),
+            account.event_points_shop["Smiley Statue"].get_bonus_advice(),
+            self["Dragon Statue"].get_advice(link_to_section=False),
+            account.vault.get_upgrade_advice("Statue Bonanza"),
+        ]
+
+    def _get_onyx_advice(self) -> Advice:
         # Depends on: sailing.artifacts['The Onyx Lantern']
         onyx_lantern = session_data.account.sailing.artifacts["The Onyx Lantern"]
         if onyx_lantern.level > 0:
@@ -182,43 +211,32 @@ class Statues(dict[str, Statue]):
                 "Higher bonuses from Onyx or higher Statues"
             )
         return Advice(
-            label=f"Onyx base bonus: {2 * self.onyx_unlocked}/2x",
+            label="Onyx base bonus: 2x",
             picture_class="onyx-tools",
             progression=int(self.onyx_unlocked),
             goal=1,
         )
 
-    def get_event_shop_advice(self, smiley_statue: EventShopBonus) -> Advice:
+    def _get_zenith_advice(self) -> Advice:
+        # TRUE ZEN is added to the base +50% of Zenith statues
+        total = (
+            f"<br>Zenith statues with TRUE ZEN: {round(self._zenith_multi(), 2):g}x"
+            if self.zenith_unlocked
+            else ""
+        )
         return Advice(
-            label=f"{{{{Event Shop|#event-shop}}}} - Smiley Statue: "
-            f"{round(self.event_shop_multi, 2):g}/1.3x",
-            picture_class=smiley_statue.image,
-            progression=int(smiley_statue.owned),
+            label=f"Zenith base bonus: +50%{total}",
+            picture_class="zenith-cluster",
+            progression=int(self.zenith_unlocked),
             goal=1,
         )
 
-    def get_dragon_advice(self) -> Advice:
-        dragon = self["Dragon Statue"]
-        return Advice(
-            label=f"Level {dragon.level} Dragon Statue: "
-            f"{round(self.dragon_multi, 3):g}x",
-            picture_class=dragon.image,
-        )
-
-    def get_total_multi_advice(self) -> Advice:
+    def _get_total_multi_advice(self) -> Advice:
+        # Depends on: vault.upgrades['Statue Bonanza']
+        bonanza = session_data.account.vault.upgrades["Statue Bonanza"]
         return Advice(
             label=f"Total Multi for all statues: {round(self.total_multi, 2):g}x"
-            f"<br>Vault statues: {round(self.total_multi * self.vault_multi, 2):g}x",
+            "<br>Vault statues: "
+            f"{round(self.total_multi * bonanza.total_value, 2):g}x",
             picture_class="town-marble",
         )
-
-    def _statue_multis(self, statue: Statue, dragon: list[float]) -> list[float]:
-        return [
-            self.onyx_multi if statue.type_number >= onyx_type_number else 1,
-            self.zenith_multi if statue.type_number >= zenith_type_number else 1,
-            self.vault_multi if statue.name in vault_statues else 1,
-            self.voodoo_multi,
-            *dragon,
-            self.event_shop_multi,
-            self.merit_multi,
-        ]

@@ -1,3 +1,5 @@
+from functools import cached_property
+
 from consts.consts_item_data import raw_item_data
 from consts.general.golden_food import golden_food_data
 from consts.w6.beanstalk import (
@@ -7,13 +9,10 @@ from consts.w6.beanstalk import (
 )
 
 from models.advice.advice import Advice
-from models.general.golden_food import (
-    GoldenFood,
-    GoldenFoodMulti,
-    get_worn_golden_food,
-)
+from models.general.golden_food import GoldenFood
+from models.general.session_data import session_data
 
-from utils.number_formatting import parse_number, round_and_trim
+from utils.number_formatting import parse_number
 from utils.safer_data_handling import safe_loads, safer_index
 from utils.text_formatting import getItemCodeName, notateNumber
 
@@ -27,13 +26,10 @@ class BeanstalkDeposit(GoldenFood):
     def __init__(self, golden_food_name: str, tier: int):
         self.tier = min(tier, golden_food_max_tier)
         amount = golden_food_tier_require[self.tier]
-        super().__init__(golden_food_name, amount)
-
-    def calculate_bonus(self, golden_food_multi):
         max_amount = None
         if self.tier < golden_food_max_tier:
             max_amount = golden_food_tier_require[golden_food_max_tier]
-        super().calculate_bonus(golden_food_multi, max_amount)
+        super().__init__(golden_food_name, amount, max_amount)
 
     def next_tier_progress_advice(self, amount: int) -> Advice | None:
         next_tier = self.tier + 1
@@ -59,8 +55,13 @@ class BeanstalkDeposit(GoldenFood):
             resource=resource,
         )
 
-    def get_bonus_advice(self, link_to_section: bool = True) -> Advice:
-        advice = super().get_bonus_advice(link_to_section)
+    def get_bonus_advice(
+        self,
+        golden_food_multi: float,
+        link_to_section: bool = True,
+        worn: bool = False,
+    ) -> Advice:
+        advice = super().get_bonus_advice(golden_food_multi, link_to_section, worn)
         advice.change_progress(self.tier, golden_food_max_tier)
         return advice
 
@@ -94,76 +95,36 @@ class Beanstalk(dict[str, BeanstalkDeposit]):
             tier = raw_beanstalk_list[index]
             self[golden_food_name] = BeanstalkDeposit(golden_food_name, tier)
         raw_optlacc = raw_data.get("OptLacc", [])
-        self.unlocked_tier = int(parse_number(safer_index(raw_optlacc, 475, 0), 0) >= 1)
-        self.golden_food_multi = 1
-        self.character_multis: dict[int, GoldenFoodMulti] = {}
-        self._character_foods: dict[
-            tuple[int, str], tuple[GoldenFood | None, BeanstalkDeposit | None]
-        ] = {}
-        self.emporium_unlocked = False
+        self._quest_tier = int(parse_number(safer_index(raw_optlacc, 475, 0), 0) >= 1)
 
-    def calculate_unlocked_tier(self, emporium):
+    @cached_property
+    def unlocked_tier(self) -> int:
+        # Depends on: sneaking.emporium
+        emporium = session_data.account.sneaking.emporium
         tier_1 = emporium["Gold Food Beanstalk"].obtained
         tier_2 = emporium["Supersized Gold Beanstacking"].obtained
-        self.emporium_unlocked = bool(tier_1)
-        self.unlocked_tier += int(tier_1) + int(tier_2)
+        return self._quest_tier + int(tier_1) + int(tier_2)
 
-    def calculate_golden_food_multi(self, character_multis: dict[int, GoldenFoodMulti]):
-        # Per character, section shows the best
-        self._character_foods = {}
-        self.character_multis = character_multis
-        self.golden_food_multi = max(
-            (multi.total for multi in self.character_multis.values()), default=1
+    @cached_property
+    def golden_food_multi(self) -> float:
+        # Depends on: characters[].golden_food_multi
+        # The multi is per character, the section shows the best
+        return max(
+            (
+                character.golden_food_multi
+                for character in session_data.account.characters
+            ),
+            default=1,
         )
-        return self.golden_food_multi
-
-    def calculate_bonuses(self):
-        for deposit in self.values():
-            deposit.calculate_bonus(self.golden_food_multi)
 
     def get_deposit_for_effect(self, effect: str) -> BeanstalkDeposit | None:
+        # Depends on: sneaking.emporium['Gold Food Beanstalk']
         # Only the first deposit counts
-        if not self.emporium_unlocked:
+        emporium = session_data.account.sneaking.emporium
+        if not emporium["Gold Food Beanstalk"].obtained:
             return None
         for deposit in self.values():
             item = raw_item_data.get(getItemCodeName(deposit.name), {})
             if item.get("Effect") == effect:
                 return deposit if deposit.tier > 0 else None
         return None
-
-    def _get_character_foods(
-        self, character, effect: str
-    ) -> tuple[GoldenFood | None, BeanstalkDeposit | None]:
-        key = (character.character_index, effect)
-        if key not in self._character_foods:
-            multi = self.character_multis[character.character_index].total
-            worn = get_worn_golden_food(character, effect)
-            if worn:
-                worn.calculate_bonus(multi)
-            deposit = self.get_deposit_for_effect(effect)
-            if deposit:
-                deposit = BeanstalkDeposit(deposit.name, deposit.tier)
-                deposit.calculate_bonus(multi)
-            self._character_foods[key] = (worn, deposit)
-        return self._character_foods[key]
-
-    def get_golden_food_bonus(self, character, effect: str) -> float:
-        # "GoldFoodBonuses" in source: worn plus Beanstalk. Last updated in v2.531.0
-        worn, deposit = self._get_character_foods(character, effect)
-        worn_value = worn.bonus_value if worn else 0
-        return worn_value + (deposit.bonus_value if deposit else 0)
-
-    def get_golden_food_bonus_advice(self, character, effect: str) -> list[Advice]:
-        multi = self.character_multis[character.character_index].total
-        worn, deposit = self._get_character_foods(character, effect)
-        advices = []
-        if worn:
-            advices.append(worn.get_bonus_advice(worn=True))
-        if deposit:
-            advices.append(deposit.get_bonus_advice())
-        advices.append(Advice(
-            label=f"{{{{Beanstalk|#beanstalk}}}} - Golden Food Multi: "
-            f"{round_and_trim(multi)}x",
-            picture_class="beanstalk",
-        ))
-        return advices

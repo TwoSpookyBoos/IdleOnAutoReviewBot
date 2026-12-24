@@ -17,7 +17,6 @@ from models.general.dungeons import Dungeons
 from models.general.event_shop import EventShop
 from models.general.family_bonuses import FamilyBonuses
 from models.general.friend_bonuses import FriendBonuses
-from models.general.golden_food import calculate_golden_food_multis
 from models.general.gem_shop import GemShop
 from models.general.greenstacks import GreenStacks
 from models.general.guild_bonuses import GuildBonuses
@@ -734,55 +733,6 @@ class Account:
         )
 
     def _calculate_wave_4(self):
-        # Reads wave 3 talent levels
-        self.statues.calculate_values(
-            [char.max_talents.get('56', 0) for char in self.characters.vmans],
-            self.sailing.artifacts['The Onyx Lantern'].as_multi,
-            self.zenith_market['TRUE ZEN'].value,
-            self.meritocracy[26].value,
-            self.event_points_shop['Smiley Statue'].owned,
-            self.vault.upgrades['Statue Bonanza'].total_value,
-        )
-        self.beanstalk.calculate_unlocked_tier(self.sneaking.emporium)
-        self.beanstalk.calculate_golden_food_multi(calculate_golden_food_multis(
-            characters=self.characters,
-            best_talent_level=self.get_best_talent_level,
-            companions=self.companions,
-            armor_sets=self.armor_sets,
-            family_bonuses=self.family_bonuses,
-            death_note=self.death_note,
-            sigils=self.alchemy_p2w.sigils,
-            star_signs=self.star_signs,
-            breeding=self.breeding,
-            tesseract=self.tesseract,
-            cards=self.cards,
-            achievements=self.achievements,
-            jelly_operator=self.jelly_operator,
-            stamps=self.stamps,
-            meals=self.meals,
-            bribes=self.bribes,
-            pristine_charms=self.sneaking.pristine_charms,
-            ballot=self.ballot,
-            legend_talents=self.legend_talents,
-            vault=self.vault,
-            alchemy_bubbles=self.alchemy_bubbles,
-        ))
-        self.beanstalk.calculate_bonuses()
-        self.forge_upgrades.calculate_ore_capacity(
-            arcade_bonus=self.arcade[26].value,
-            godshard_stars=next(
-                c.getStars() for c in self.cards if c.name == 'Godshard Ore'
-            ),
-            forge_stamp=self.stamps['Forge Stamp'].total_value,
-            bribe=self.bribes['Forge Cap Smuggling'].bonus,
-            vault_beeg_forge=self.vault.upgrades['Beeg Forge'].total_value,
-            majik_beeg_forge=self.caverns.villagers["Cosmos"].majiks.idleon[
-                'Beeg Beeg Forge'
-            ].value,
-            vitamin_d_complete=self.achievements['Vitamin D-licious'].complete,
-            skill_mastery_unlocked=self.rift['SkillMastery'].unlocked,
-            total_smithing_levels=sum(self.characters.all_skills['Smithing']),
-        )
         self.printer.calculate_sample_rate(
             snow_slurry=self.alchemy_vials['Snow Slurry (Snow Ball)'].value,
             sample_it=self.alchemy_bubbles['Sample It'].base_value,
@@ -863,7 +813,6 @@ class Account:
             glimbo=self.glimbo,
             minehead=self.minehead,
             family_bonuses=self.family_bonuses,
-            beanstalk=self.beanstalk,
             star_signs=self.star_signs,
             tesseract=self.tesseract,
             prayers=self.prayers,

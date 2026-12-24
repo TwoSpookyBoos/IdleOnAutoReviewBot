@@ -1,7 +1,10 @@
+from functools import cached_property
 from math import ceil, floor
 
-from consts.consts_autoreview import ValueToMulti
+from consts.consts_autoreview import MultiToValue, ValueToMulti
 from consts.consts_general import inventory_bags_dict, specialized_skills_dict
+from consts.consts_item_data import raw_item_data
+from consts.consts_w1 import get_seraph_cosmos_multi
 from consts.consts_w2 import alchemy_jobs_list, get_obol_totals, po_box_dict
 from consts.consts_w3 import prayers_dict
 from consts.consts_w4 import lab_chips_dict
@@ -22,16 +25,21 @@ from consts.general.equipment import (
     tool_slot_count,
 )
 from consts.general.talents import (
+    apocalypse_wow_talent_index,
+    haungry_for_gold_talent_index,
     talent_bonus_banned_above,
     talent_bonus_banned_indexes,
     talent_bonus_banned_range,
 )
 from models.general.equipment import Equipment
+from models.general.golden_food import GoldenFood
+from models.general.session_data import session_data
+from models.w1.star_signs import get_infinite_star_sign_levels
 from models.w2.post_office import PostOfficeBox
 from models.w3.apocalypse import ApocProgress, new_apocalypses
 from utils.all_talentsDict import all_talentsDict
 from utils.logging import get_logger
-from utils.number_formatting import parse_number
+from utils.number_formatting import parse_number, round_and_trim
 from utils.safer_data_handling import safer_convert, safer_index
 
 logger = get_logger(__name__)
@@ -458,6 +466,139 @@ class Character:
         for slot in range(tool_slot_count):
             total += self.equipment.get_misc_bonus(slot, codename, tools=True)
         return total
+
+    @cached_property
+    def golden_food_multi(self) -> float:
+        # "GfoodBonusMULTI" in source, per character. Last updated in v2.531.0
+        # Depends on: armor_sets['SECRET SET'], companions, family_bonuses['Shaman'],
+        # death_note, characters, star_signs, breeding, tesseract, cards, stamps,
+        # achievements, alchemy_p2w.sigils, meals, bribes, sneaking.pristine_charms,
+        # ballot, legend_talents, vault, jelly_operator, alchemy_bubbles,
+        # get_best_talent_level
+        account = session_data.account
+        companions = account.companions
+        star_signs = account.star_signs
+        achievements = account.achievements
+        secret_set = MultiToValue(account.armor_sets["SECRET SET"].total_value)
+        verminous_multi = companions.get_multi("Verminous", "Gold Food")
+        outer = ValueToMulti(secret_set + MultiToValue(verminous_multi))
+        family = max(1, account.family_bonuses["Shaman"].value)
+
+        # Apocalypse Wow: best Death Bringer, times WOW maps
+        apoc_talent = all_talentsDict[apocalypse_wow_talent_index]
+        apoc_index = account.death_note.apocalypse_character_index
+        wow_maps = (
+            account.characters[apoc_index].apocalypses["WOW"].total
+            if apoc_index is not None
+            else 0
+        )
+        apoc_level = account.get_best_talent_level(apocalypse_wow_talent_index, self)
+
+        infinite_levels = get_infinite_star_sign_levels(
+            account.breeding.total_shiny_bonus_values["Infinite Star Signs"]
+        )
+        seraph_multi = (
+            get_seraph_cosmos_multi(
+                account.tesseract.upgrades["Astrology Cultism"].level,
+                self.summoning_level,
+            )
+            if star_signs["Seraph Cosmos"].unlocked
+            else 1
+        )
+        card_levels = {card.codename: card.level for card in account.cards}
+        obstructions = account.jelly_operator.obstructions
+        ballot_26 = account.ballot[26]
+        # Order kept for the sum
+        sources = {
+            # EtcBonuses("8") not modelled
+            "Haungry For Gold Talent": self.get_talent_value(
+                haungry_for_gold_talent_index
+            ),
+            "Golden Apple Stamp": account.stamps["Golden Apple Stamp"].total_value,
+            "Nutty Crafter Achievement": 5 * achievements["Nutty Crafter"].complete,
+            "Shimmeron Bubble": account.alchemy_bubbles.get_class_bubble_value(
+                self.base_class, "Shimmeron"
+            ),
+            "Emoji Veggie Sigil": account.alchemy_p2w.sigils["Emoji Veggie"].value,
+            "Yumi Peachring Meal": account.meals["Yumi Peachring"].value,
+            "Beanbie Major Star Sign": star_signs["Beanbie Major"].value_for(
+                self, 20, infinite_levels, seraph_multi
+            ),
+            "Gold from Lead Bribe": account.bribes["Gold from Lead"].bonus,
+            "Gumm Stick Pristine Charm": (
+                account.sneaking.pristine_charms["Gumm Stick"].value
+            ),
+            "Beanstacker Achievements": (
+                2 * achievements["Beanstacker Trainee"].complete
+                + 3 * achievements["Beanstacker Prodigy"].complete
+            ),
+            "Ballot": ballot_26.value * ballot_26.active,
+            "Apocalypse Wow Talent": lava_func(
+                apoc_talent["funcX"], apoc_level, apoc_talent["x1"], apoc_talent["x2"]
+            )
+            * wow_maps,
+            "Purp Mushroom Companion": companions["Purp Mushroom"].bonus,
+            "Midusian Appetite Legend Talent": (
+                account.legend_talents["Midusian Appetite"].value
+            ),
+            "Bort The Cornhusk Card": min(4 * card_levels.get("cropfallEvent1", 0), 50),
+            "IdleOn 5th Anniversary Card": min(
+                5 * card_levels.get("anni5Event1", 0), 50
+            ),
+            "Vanillie Companion": companions["Vanillie"].bonus,
+            "Verminous Companion": companions.get_value(
+                "Verminous", "Gold Food Effect"
+            ),
+            "24 Karat Foods Vault": (
+                account.vault.upgrades["24 Karat Foods"].total_value
+            ),
+            "Jelly Obstructions": (
+                obstructions["Spinine"].bonus_value
+                + obstructions["Smooth Stone"].bonus_value
+            ),
+        }
+        return outer * (family + sum(sources.values()) / 100)
+
+    def _get_worn_golden_food(self, effect: str) -> GoldenFood | None:
+        # Last matching slot wins
+        worn = None
+        for food in self.equipment.foods:
+            item = raw_item_data.get(food.codename, {})
+            if item.get("Type") == "GOLDEN_FOOD" and item.get("Effect") == effect:
+                worn = GoldenFood(item["Name"].replace("_", " "), food.amount)
+        return worn
+
+    def _get_golden_foods(
+        self, effect: str
+    ) -> tuple[GoldenFood | None, GoldenFood | None]:
+        # Depends on: beanstalk
+        # "GoldFoodBonuses" in source: worn plus Beanstalk. Last updated in v2.531.0
+        worn = self._get_worn_golden_food(effect)
+        deposit = session_data.account.beanstalk.get_deposit_for_effect(effect)
+        return worn, deposit
+
+    def get_golden_food_bonus(self, effect: str) -> float:
+        multi = self.golden_food_multi
+        worn, deposit = self._get_golden_foods(effect)
+        worn_value = worn.get_bonus(multi) if worn else 0
+        return worn_value + (deposit.get_bonus(multi) if deposit else 0)
+
+    def get_golden_food_bonus_advice(self, effect: str) -> list[Advice]:
+        multi = self.golden_food_multi
+        worn, deposit = self._get_golden_foods(effect)
+        advices = []
+        if worn:
+            advices.append(worn.get_bonus_advice(multi, worn=True))
+        if deposit:
+            advices.append(deposit.get_bonus_advice(multi))
+        advices.append(
+            Advice(
+                label=f"{{{{Beanstalk|#beanstalk}}}} - Golden Food Multi: "
+                f"{round_and_trim(multi)}x",
+                picture_class="beanstalk",
+            )
+        )
+        return advices
 
     def __str__(self):
         return self.character_name

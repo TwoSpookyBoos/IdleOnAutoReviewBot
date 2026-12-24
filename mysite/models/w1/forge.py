@@ -13,6 +13,7 @@ from consts.w1.forge import (
     vitamin_d_ore_capacity,
 )
 from models.advice.advice import Advice
+from models.general.session_data import session_data
 from utils.safer_data_handling import safe_loads, safer_convert, safer_index
 
 
@@ -43,70 +44,80 @@ class ForgeUpgrades(dict[str, ForgeUpgrade]):
         for index, info in forge_upgrades_dict.items():
             purchased = safer_convert(safer_index(raw_forge_upgrades, index, 0), 0)
             self[info['UpgradeName']] = ForgeUpgrade(index, info, purchased)
-        self.vitamin_d_complete: bool = False
-        self.skill_mastery_unlocked: bool = False
-        self.total_smithing_levels: int = 0
-        self.total_ore_capacity: int = 0
 
     @property
     def skill_mastery_active(self) -> bool:
+        # Depends on: rift['SkillMastery'], characters.all_skills['Smithing']
+        account = session_data.account
         return (
-            self.skill_mastery_unlocked
-            and self.total_smithing_levels >= skill_mastery_smithing_levels
+            account.rift["SkillMastery"].unlocked
+            and sum(account.characters.all_skills["Smithing"])
+            >= skill_mastery_smithing_levels
         )
 
-    def calculate_ore_capacity(
-        self,
-        *,
-        arcade_bonus: float,
-        godshard_stars: int,
-        forge_stamp: float,
-        bribe: float,
-        vault_beeg_forge: float,
-        majik_beeg_forge: float,
-        vitamin_d_complete: bool,
-        skill_mastery_unlocked: bool,
-        total_smithing_levels: int,
-    ):
-        self.vitamin_d_complete = vitamin_d_complete
-        self.skill_mastery_unlocked = skill_mastery_unlocked
-        self.total_smithing_levels = total_smithing_levels
-        group_a = ValueToMulti(
-            arcade_bonus + godshard_card_ore_capacity_per_star * (godshard_stars + 1)
+    @cached_property
+    def total_ore_capacity(self) -> int:
+        # Depends on: arcade[26], cards['Godshard Ore'], stamps['Forge Stamp'],
+        # bribes['Forge Cap Smuggling'], vault.upgrades['Beeg Forge'],
+        # caverns Cosmos majik 'Beeg Beeg Forge', achievements['Vitamin D-licious']
+        account = session_data.account
+        godshard_stars = next(
+            c.getStars() for c in account.cards if c.name == "Godshard Ore"
         )
-        group_b = ValueToMulti(forge_stamp)
-        group_c = ValueToMulti(bribe + vault_beeg_forge)
+        majik_beeg_forge = account.caverns.villagers["Cosmos"].majiks.idleon[
+            "Beeg Beeg Forge"
+        ].value
+        vitamin_d_complete = account.achievements["Vitamin D-licious"].complete
+        group_a = ValueToMulti(
+            account.arcade[26].value
+            + godshard_card_ore_capacity_per_star * (godshard_stars + 1)
+        )
+        group_b = ValueToMulti(account.stamps["Forge Stamp"].total_value)
+        group_c = ValueToMulti(
+            account.bribes["Forge Cap Smuggling"].bonus
+            + account.vault.upgrades["Beeg Forge"].total_value
+        )
         group_d = ValueToMulti(
             vitamin_d_ore_capacity * vitamin_d_complete
             + skill_mastery_ore_capacity * self.skill_mastery_active
         )
-        self.total_ore_capacity = ceil(min(
-            max_ore_capacity,
-            (base_ore_capacity + self.ore_capacity)
-            * group_a * group_b * group_c * group_d * majik_beeg_forge,
-        ))
+        return ceil(
+            min(
+                max_ore_capacity,
+                (base_ore_capacity + self.ore_capacity)
+                * group_a
+                * group_b
+                * group_c
+                * group_d
+                * majik_beeg_forge,
+            )
+        )
 
     def get_vitamin_d_advice(self) -> Advice:
-        value = vitamin_d_ore_capacity * self.vitamin_d_complete
+        # Depends on: achievements['Vitamin D-licious']
+        complete = session_data.account.achievements["Vitamin D-licious"].complete
+        value = vitamin_d_ore_capacity * complete
         return Advice(
             label=f"{{{{ Achievements|#achievements }}}} - Vitamin D-licious: "
                   f"+{value}/{vitamin_d_ore_capacity}%",
             picture_class='vitamin-d-licious',
-            progression=int(self.vitamin_d_complete),
+            progression=int(complete),
             goal=1,
         )
 
     def get_skill_mastery_advice(self) -> Advice:
+        # Depends on: rift['SkillMastery'], characters.all_skills['Smithing']
+        account = session_data.account
         value = (
             skill_mastery_ore_capacity * self.skill_mastery_active
-            * self.skill_mastery_unlocked
+            * account.rift["SkillMastery"].unlocked
         )
         return Advice(
             label=f"{{{{ Rift|#rift }}}} - Skill Mastery at "
                   f"{skill_mastery_smithing_levels} Smithing: "
                   f"+{value}/{skill_mastery_ore_capacity}%",
             picture_class='smithing',
-            progression=self.total_smithing_levels,
+            progression=sum(account.characters.all_skills["Smithing"]),
             goal=skill_mastery_smithing_levels,
         )
 
