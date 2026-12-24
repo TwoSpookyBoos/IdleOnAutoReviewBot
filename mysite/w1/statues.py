@@ -96,22 +96,9 @@ def getPreOnyxAdviceGroup() -> AdviceGroup:
     )
     return crystal_AG
 
-def getEffectBonusAdvices() -> list[Advice]:
-    statues = session_data.account.statues
-    return [
-        statues.get_voodoo_advice(),
-        statues.get_onyx_advice(),
-        session_data.account.zenith_market['TRUE ZEN'].get_advice(),
-        session_data.account.meritocracy[26].get_bonus_advice(),
-        statues.get_event_shop_advice(session_data.account.event_points_shop['Smiley Statue']),
-        statues.get_dragon_advice(),
-        session_data.account.vault.get_upgrade_advice('Statue Bonanza'),
-        statues.get_total_multi_advice(),
-    ]
-
 def getCurrentLevelsAdviceGroup() -> AdviceGroup:
     advices = {
-        'Effect bonuses': getEffectBonusAdvices(),
+        'Effect bonuses': session_data.account.statues.get_multi_advices(),
         'Statue Effects': [
             statue.get_advice(link_to_section=False)
             for statue in session_data.account.statues.values()

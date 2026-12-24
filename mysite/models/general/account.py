@@ -733,15 +733,6 @@ class Account:
         )
 
     def _calculate_wave_4(self):
-        # Reads wave 3 talent levels
-        self.statues.calculate_values(
-            [char.max_talents.get('56', 0) for char in self.characters.vmans],
-            self.sailing.artifacts['The Onyx Lantern'].as_multi,
-            self.zenith_market['TRUE ZEN'].value,
-            self.meritocracy[26].value,
-            self.event_points_shop['Smiley Statue'].owned,
-            self.vault.upgrades['Statue Bonanza'].total_value,
-        )
         self.printer.calculate_sample_rate(
             snow_slurry=self.alchemy_vials['Snow Slurry (Snow Ball)'].value,
             sample_it=self.alchemy_bubbles['Sample It'].base_value,
